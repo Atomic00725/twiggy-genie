@@ -8,11 +8,15 @@ It has three parts:
 2. **MCP server** at `/mcp`: 8 tools that let an AI assistant use the shop as one user, safely.
 3. **Genie:** Twiggy's own chat website on the same 8 tools. Not built yet.
 
-**Live link:** will be added here after the first deployment.
+**Live link:** https://twiggy-genie-six-opal.vercel.app
 
 ## Try the MCP server
 
-In these commands, `URL` is the live link, or `http://localhost:3000` if you run it yourself.
+First, choose which server to use:
+
+```bash
+URL=https://twiggy-genie-six-opal.vercel.app   # or http://localhost:3000 if you run it yourself
+```
 
 **1. Get a test token.** Each call makes a new test user with this profile. Test users are deleted after a week.
 
@@ -22,12 +26,12 @@ curl -X POST "$URL/api/eval/token" \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 ```
 
-The answer is `{"token": "..."}`. The choices are:
+The answer is `{"token": "..."}`. Save it with `TOKEN=...` for the next command. The choices are:
 
 - `diet`: `veg`, `jain`, `eggetarian` or `nonveg`
 - `city`: Bengaluru, Mumbai, Delhi, Hyderabad, Chennai or Pune
 
-**2. Connect a client.** Use the token as a bearer token with any client that supports Streamable HTTP. With [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
+**2. Connect a client.** Use the token as a bearer token with any client that supports Streamable HTTP. With [MCP Inspector](https://github.com/modelcontextprotocol/inspector), which needs a recent version of Node 22, 24 or 26:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli "$URL/mcp" --transport http \
