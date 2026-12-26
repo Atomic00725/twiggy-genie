@@ -237,6 +237,7 @@
 
 .composer {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   width: min(100% - 40px, 740px);
   margin: 8px auto 20px;
@@ -247,6 +248,30 @@
 .composer:focus-within {
   outline: 3px solid #b9d6bd;
 }
+.composer[data-listening="true"] {
+  border-color: var(--turmeric);
+  outline: 3px solid var(--turmeric-pale);
+}
+.composer > :global(.error) {
+  flex: 1 0 100%;
+}
+.microphone {
+  width: 46px;
+  padding: 0;
+}
+.composer[data-listening="true"] .microphone {
+  background: var(--turmeric);
+  color: var(--ink);
+  animation: listen 0.9s ease-in-out infinite alternate;
+}
+@keyframes listen {
+  from {
+    box-shadow: 0 0 0 0 #f5b92166;
+  }
+  to {
+    box-shadow: 0 0 0 7px #f5b92166;
+  }
+}
 .composer input {
   flex: 1;
   min-width: 0;
@@ -255,6 +280,7 @@
   outline: 0;
   background: none;
   font-size: 1.1rem;
+  text-overflow: ellipsis;
 }
 
 /* ---------- The cart ---------- */

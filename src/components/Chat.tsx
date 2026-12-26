@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState } from "react";
 import { SHOW_PREVIEW } from "@/lib/buttons";
 import type { Cart } from "@/lib/cart";
 import type { ChatEvent } from "@/lib/chat";
@@ -10,12 +10,14 @@ import { rupees } from "@/lib/rupees";
 import { api } from "./api";
 import { Bill } from "./Bill";
 import styles from "./Chat.module.css";
+import { Composer } from "./Composer";
 import { SideDishes } from "./LeafMeal";
 import { Logo, Wisp } from "./Logo";
 import { ProfileDialog } from "./ProfileDialog";
 import { TurnView } from "./Turn";
 import { cardOf, orderIn, toTurns, waitsForYes, type Order } from "./turns";
 import { useLiveOrders } from "./useLiveOrders";
+import { speak, stopSpeaking } from "./voice";
 
 interface Props {
   user: User;
@@ -31,6 +33,7 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
   const [orders, updateOrder] = useLiveOrders(savedOrders);
   const [cartError, setCartError] = useState("");
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const cartSheet = useRef<HTMLDialogElement>(null);
@@ -39,10 +42,14 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
   const canAnswer = !busy && waitsForYes(cardOf(turns.at(-1)), cart);
   const dishes = cart.items.reduce((sum, item) => sum + item.quantity, 0);
 
-  /** Sends a message, then shows every event the moment it arrives. */
-  async function send(message: string) {
+  /** Sends a message, then shows every event the moment it arrives. Who speaks to Genie also hears the answer. */
+  async function send(message: string, spoken = false) {
+    if (sending.current) return; // a button was pressed while the microphone was still listening
+    sending.current = true;
     let finished = false;
+    const newEvents: ChatEvent[] = [];
     const show = (event: ChatEvent) => {
+      newEvents.push(event);
       setEvents((old) => [...old, event]);
       if (event.type === "cart") setCart(event.cart);
       if (event.type === "tool_end") {
@@ -51,6 +58,7 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
       }
       if (event.type === "done" || event.type === "error") finished = true;
     };
+    stopSpeaking();
     setBusy(true);
     setCartError("");
     show({ type: "user", text: message });
@@ -63,15 +71,10 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
     } catch (error) {
       show({ type: "error", message: error instanceof TypeError ? "Can’t reach Genie. Check your internet connection." : (error as Error).message });
     }
+    sending.current = false;
     setBusy(false);
-  }
-
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    const message = input.current!.value.trim();
-    if (!message || busy) return;
-    input.current!.value = "";
-    send(message);
+    const [turn] = toTurns(newEvents);
+    if (spoken) speak(turn.error ?? turn.text);
   }
 
   function retry(question: string) {
@@ -163,12 +166,7 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
             See the cart
           </button>
         )}
-        <form className={styles.composer} onSubmit={submit}>
-          <input ref={input} aria-label="Message to Genie" placeholder="Paneer, not too spicy, under ₹250" maxLength={500} autoComplete="off" enterKeyHint="send" />
-          <button className="button" disabled={busy}>
-            Send
-          </button>
-        </form>
+        <Composer input={input} busy={busy} onSend={send} />
       </main>
 
       <aside className={`leaf ${styles.side}`} aria-label="Your cart">
