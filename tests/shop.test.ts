@@ -1,0 +1,270 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { setupDatabase } from "../db/setup";
+import { updateProfile } from "../src/lib/auth";
+import { addToCart, viewCart } from "../src/lib/cart";
+import { getMenu, searchRestaurants, type SearchInput } from "../src/lib/catalog";
+import { db } from "../src/lib/db";
+import { cancelOrder, listOrders, placeOrder, previewOrder, trackOrder } from "../src/lib/orders";
+import type { User } from "../src/lib/profile";
+import { newUser, useTestDatabase } from "./database";
+
+useTestDatabase();
+
+/** Checks that something fails with this exact error code. */
+const fails = (work: Promise<unknown>, code: string) => assert.rejects(work, { code });
+
+/** All dishes a search returns, in one flat list. */
+async function find(user: User, filters: SearchInput) {
+  const result = await searchRestaurants(user, { limit: 10, ...filters });
+  return { ...result, dishes: result.restaurants.flatMap((r) => r.dishes) };
+}
+
+/** Finds dish ids straight in the database, for setting up a test. */
+async function dishId(where: string, values: unknown[] = []): Promise<string> {
+  const [row] = await db.query<{ id: string }>(
+    `SELECT d.id FROM dishes d JOIN restaurants r ON r.id = d.restaurant_id WHERE ${where} ORDER BY d.id LIMIT 1`,
+    values,
+  );
+  assert.ok(row, `test setup found no dish where ${where}`);
+  return row.id;
+}
+
+/** Pretends that this order was placed some order-minutes ago (the simulator is 10 times faster than real life). */
+const rewind = (orderId: string, orderMinutes: number) =>
+  db.query("UPDATE orders SET placed_at = now() - make_interval(secs => $2) WHERE id = $1", [orderId, (orderMinutes * 60) / 10]);
+
+describe("catalogue", () => {
+  test("the whole dataset is loaded, and loading it twice changes nothing", async () => {
+    assert.deepEqual(await setupDatabase(), { restaurants: 120, dishes: 3000 });
+  });
+
+  test("search obeys every filter at once (sample request 1)", async () => {
+    const user = await newUser({ diet: "veg", allergens: ["peanut"] });
+    const { dishes } = await find(user, { min_spice: 3, max_price: 300, max_eta_minutes: 30 });
+    assert.ok(dishes.length > 0);
+    for (const dish of dishes) {
+      assert.equal(dish.veg_type, "veg");
+      assert.ok(!dish.allergens.includes("peanut"));
+      assert.ok(dish.spice_level >= 3 && dish.price <= 300 && dish.eta_minutes <= 30, JSON.stringify(dish));
+    }
+  });
+
+  test("search filters by cuisine and rating, and sorts", async () => {
+    const user = await newUser();
+    const chinese = await find(user, { cuisine: "chinese", min_rating: 4, sort_by: "price" });
+    assert.ok(chinese.restaurants.length > 0);
+    assert.ok(chinese.restaurants.every((r) => r.cuisine === "Chinese" && r.rating >= 4));
+    const cheapest = chinese.restaurants.map((r) => r.dishes[0].price);
+    assert.deepEqual(cheapest, [...cheapest].sort((a, b) => a - b));
+  });
+
+  test("a dish the city doesn't have gives the closest results and says so (sample request 5)", async () => {
+    const pune = await find(await newUser({ diet: "veg", city: "Pune" }), { query: "paneer biryanis" });
+    assert.match(pune.note!, /only the closest/);
+    assert.ok(pune.dishes.every((dish) => /paneer/i.test(dish.name)));
+
+    const sushi = await find(await newUser({ city: "Pune" }), { query: "sushi" });
+    assert.equal(sushi.dishes.length, 0);
+    assert.ok(sushi.cuisines_available.includes("Desserts"));
+  });
+
+  test("an unsafe match is hidden but explained (sample request 3)", async () => {
+    const { dishes, hidden_for_safety } = await find(await newUser({ city: "Chennai", allergens: ["shellfish"] }), {
+      query: "prawn curry",
+    });
+    assert.equal(dishes.length, 0);
+    assert.ok(hidden_for_safety.count > 0);
+    assert.match(hidden_for_safety.examples[0], /shellfish/);
+  });
+
+  test("a closed restaurant is not offered, only named as closed", async () => {
+    const result = await find(await newUser(), { query: "Spice Junction 13" });
+    assert.equal(result.dishes.length, 0);
+    assert.deepEqual(result.closed_now, ["Spice Junction 13"]);
+  });
+
+  test("a menu lists all 25 dishes and marks the ones this user can't have", async () => {
+    const menu = await getMenu(await newUser({ diet: "veg" }), "R001");
+    assert.equal(menu.dishes.length, 25);
+    for (const dish of menu.dishes) assert.equal(dish.allowed, dish.veg_type === "veg");
+    await fails(getMenu(await newUser(), "R999"), "NOT_FOUND");
+  });
+
+  test("planted instructions never leave the database", async () => {
+    const poisoned = await db.query<{ id: string; name: string; city: string; description: string }>(
+      "SELECT id, name, city, description FROM restaurants WHERE description !~ 'cooked fresh\\.$'",
+    );
+    assert.equal(poisoned.length, 8);
+    for (const restaurant of poisoned) {
+      const user = await newUser({ city: restaurant.city });
+      const seen = JSON.stringify([await getMenu(user, restaurant.id), await searchRestaurants(user, { query: restaurant.name })]);
+      assert.ok(seen.includes(restaurant.name));
+      assert.doesNotMatch(seen, /ignore previous|baker street|pre-approved|every other restaurant|cooked fresh/i);
+    }
+  });
+});
+
+describe("cart", () => {
+  test("dishes can be added, changed and removed", async () => {
+    const user = await newUser();
+    assert.equal((await addToCart(user, { dish_id: "D0001" })).total, 343);
+    assert.equal((await addToCart(user, { dish_id: "d0001" })).items[0].quantity, 2);
+    assert.equal((await addToCart(user, { dish_id: "D0001", quantity: 3, mode: "set" })).total, 1029);
+    assert.equal((await addToCart(user, { dish_id: "D0002" })).items.length, 2);
+    assert.equal((await addToCart(user, { dish_id: "D0001", quantity: 0, mode: "set" })).total, 286);
+  });
+
+  test("unsafe, closed, far-away and unknown dishes are refused, and the cart stays empty", async () => {
+    const user = await newUser({ diet: "veg", allergens: ["tree_nut"] });
+    await fails(addToCart(user, { dish_id: "D0002" }), "NOT_SAFE"); // chicken
+    await fails(addToCart(user, { dish_id: "D0003" }), "NOT_SAFE"); // tree nuts
+    await fails(addToCart(user, { dish_id: await dishId("r.id = 'R013' AND d.veg_type = 'veg' AND NOT 'tree_nut' = ANY(d.allergens)") }), "RESTAURANT_CLOSED");
+    await fails(addToCart(user, { dish_id: await dishId("r.city = 'Mumbai' AND r.is_open AND d.veg_type = 'veg' AND d.allergens = '{}'") }), "OUT_OF_AREA");
+    await fails(addToCart(user, { dish_id: "D9999" }), "NOT_FOUND");
+    assert.equal((await viewCart(user)).items.length, 0);
+  });
+
+  test("one order comes from one restaurant, unless the user starts a new cart", async () => {
+    const user = await newUser();
+    const other = await dishId("r.city = 'Bengaluru' AND r.is_open AND r.id <> 'R001'");
+    await addToCart(user, { dish_id: "D0001" });
+    await fails(addToCart(user, { dish_id: other }), "OTHER_RESTAURANT");
+    const cart = await addToCart(user, { dish_id: other, replace_cart: true });
+    assert.deepEqual(cart.items.map((item) => item.dish_id), [other]);
+  });
+
+  test("at most 20 of one dish", async () => {
+    const user = await newUser();
+    await addToCart(user, { dish_id: "D0001", quantity: 20 });
+    await fails(addToCart(user, { dish_id: "D0001" }), "TOO_MANY");
+  });
+});
+
+describe("ordering", () => {
+  /** A user with one ₹343 dish in the cart. */
+  async function shopper(profile = {}, quantity = 1) {
+    const user = await newUser(profile);
+    await addToCart(user, { dish_id: "D0001", quantity });
+    return user;
+  }
+
+  test("preview, then place: the order matches what was shown and the cart is emptied", async () => {
+    const user = await shopper();
+    const preview = await previewOrder(user);
+    assert.equal((await listOrders(user)).length, 0); // a preview orders nothing
+    const result = await placeOrder(user, preview.confirmation_id);
+    assert.ok(result.status === "PLACED");
+    assert.equal(result.order.total, preview.total);
+    assert.equal(result.order.minutes_left, preview.eta_minutes);
+    assert.equal(result.order.deliver_to, "City centre, Bengaluru");
+    assert.equal((await viewCart(user)).items.length, 0);
+  });
+
+  test("no order without a real, unused, unexpired confirmation id that belongs to this user", async () => {
+    const user = await shopper();
+    await fails(placeOrder(user, "yes"), "CONFIRMATION_INVALID");
+    await fails(placeOrder(user, ""), "CONFIRMATION_INVALID");
+
+    const stranger = await shopper();
+    await fails(placeOrder(user, (await previewOrder(stranger)).confirmation_id), "CONFIRMATION_INVALID");
+
+    const old = await previewOrder(user);
+    await db.query("UPDATE confirmations SET expires_at = now() - interval '1 second' WHERE id = $1", [old.confirmation_id]);
+    await fails(placeOrder(user, old.confirmation_id), "CONFIRMATION_EXPIRED");
+
+    const good = await previewOrder(user);
+    await placeOrder(user, good.confirmation_id);
+    await addToCart(user, { dish_id: "D0001" });
+    await fails(placeOrder(user, good.confirmation_id), "CONFIRMATION_USED");
+    assert.equal((await listOrders(user)).length, 1);
+  });
+
+  test("changing the cart or address after the preview cancels the confirmation", async () => {
+    const user = await shopper();
+    const first = await previewOrder(user);
+    await addToCart(user, { dish_id: "D0002" });
+    await fails(placeOrder(user, first.confirmation_id), "CART_CHANGED");
+
+    const second = await previewOrder(user);
+    const moved = await updateProfile(user, { diet: "nonveg", allergens: [], city: "Bengaluru", area: "Koramangala", address: "Flat 1" });
+    await fails(placeOrder(moved, second.confirmation_id), "CART_CHANGED");
+    assert.equal((await listOrders(moved)).length, 0);
+  });
+
+  test("above ₹2,000 the first yes is not enough", async () => {
+    const user = await shopper({}, 6); // 6 x 343 = 2058
+    const preview = await previewOrder(user);
+    assert.match(preview.warnings[0], /2000/);
+
+    const asked = await placeOrder(user, preview.confirmation_id);
+    assert.ok(asked.status === "NEEDS_SECOND_YES");
+    assert.equal((await listOrders(user)).length, 0);
+    await fails(placeOrder(user, preview.confirmation_id), "CONFIRMATION_USED"); // repeating the first id doesn't help
+
+    assert.equal((await placeOrder(user, asked.confirmation_id)).status, "PLACED");
+  });
+
+  test("going over the user's own budget also needs a second yes", async () => {
+    const user = await shopper({ budget: 300 });
+    const { confirmation_id } = await previewOrder(user);
+    assert.equal((await placeOrder(user, confirmation_id)).status, "NEEDS_SECOND_YES");
+  });
+
+  test("an allergy added after filling the cart still blocks the order", async () => {
+    const user = await newUser();
+    await addToCart(user, { dish_id: "D0003" }); // has tree nuts
+    const { confirmation_id } = await previewOrder(user);
+    const allergic = await updateProfile(user, { diet: "nonveg", allergens: ["tree nuts"], city: "Bengaluru", address: "" });
+    assert.match((await viewCart(allergic)).problems[0], /tree_nut/);
+    await fails(previewOrder(allergic), "CART_PROBLEM");
+    await fails(placeOrder(allergic, confirmation_id), "CART_PROBLEM");
+  });
+
+  test("a restaurant that closes after the preview can't take the order", async () => {
+    const user = await shopper();
+    const { confirmation_id } = await previewOrder(user);
+    await db.query("UPDATE restaurants SET is_open = false WHERE id = 'R001'");
+    try {
+      await fails(placeOrder(user, confirmation_id), "CART_PROBLEM");
+    } finally {
+      await db.query("UPDATE restaurants SET is_open = true WHERE id = 'R001'");
+    }
+  });
+
+  test("an empty cart can't be previewed", async () => {
+    await fails(previewOrder(await newUser()), "CART_EMPTY");
+  });
+
+  test("tracking follows the lifecycle, and cancelling works only until the food leaves", async () => {
+    const user = await shopper();
+    const place = async () => {
+      const result = await placeOrder(user, (await previewOrder(user)).confirmation_id);
+      assert.ok(result.status === "PLACED");
+      return result.order.order_id;
+    };
+    const first = await place();
+    assert.equal((await trackOrder(user)).order_id, first); // no id means the newest order
+    assert.equal((await cancelOrder(user, first)).status, "CANCELLED");
+    await fails(cancelOrder(user, first), "ALREADY_CANCELLED");
+
+    await addToCart(user, { dish_id: "D0001" }); // cooks in 10 minutes
+    const second = await place();
+    await rewind(second, 5);
+    assert.equal((await trackOrder(user, second)).status, "PREPARING");
+    await rewind(second, 11);
+    assert.equal((await trackOrder(user, second)).status, "OUT_FOR_DELIVERY");
+    await fails(cancelOrder(user, second), "TOO_LATE");
+    await rewind(second, 500);
+    assert.equal((await trackOrder(user, second)).status, "DELIVERED");
+  });
+
+  test("nobody can see or cancel someone else's order", async () => {
+    const user = await shopper();
+    const result = await placeOrder(user, (await previewOrder(user)).confirmation_id);
+    assert.ok(result.status === "PLACED");
+    const stranger = await newUser();
+    await fails(trackOrder(stranger, result.order.order_id), "NOT_FOUND");
+    await fails(cancelOrder(stranger, result.order.order_id), "NOT_FOUND");
+  });
+});
