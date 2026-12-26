@@ -76,7 +76,7 @@ describe("catalogue", () => {
     const spicy = await find(user, { query: "spicy", min_spice: 3 });
     assert.notEqual(spicy.dishes.length, 0);
     assert.deepEqual(spicy.dishes, (await find(user, { min_spice: 3 })).dishes);
-    assert.match(spicy.note!, /"spicy" describes a wish/);
+    assert.match(spicy.note!, /a wish and not a name: spicy\./);
 
     const jain = await find(user, { query: "light lunch", cuisine: "Jain" });
     assert.ok(jain.dishes.length > 0 && jain.dishes.every((dish) => dish.jain_friendly));
@@ -86,6 +86,23 @@ describe("catalogue", () => {
 
     const delhi = await find(await newUser({ city: "Delhi" }), { cuisine: "South Indian" });
     assert.equal(delhi.dishes.length, 0); // a real cuisine that nobody in Delhi cooks is still nothing
+  });
+
+  test("an allergy among the search words still counts as an allergy", async () => {
+    const user = await newUser({ city: "Pune", allergens: [] });
+    const peanutFree = await find(user, { query: "peanut free dessert" }); // must not find Peanut Chikki
+    assert.notEqual(peanutFree.dishes.length, 0);
+    assert.deepEqual(peanutFree.dishes.filter((dish) => dish.allergens.includes("peanut")), []);
+    assert.notEqual(peanutFree.hidden_for_safety.count, 0);
+    const noTreeNuts = await find(user, { query: "dessert without tree nuts" });
+    assert.deepEqual(noTreeNuts.dishes.filter((dish) => dish.allergens.includes("tree_nut")), []);
+    assert.notEqual(noTreeNuts.dishes.length, 0);
+
+    for (const query of ["jain gluten-free", "food without wheat", "no gluten"]) {
+      const { dishes } = await find(user, { query });
+      assert.notEqual(dishes.length, 0, query);
+      assert.deepEqual(dishes.filter((dish) => dish.allergens.includes("gluten")), [], query);
+    }
   });
 
   test("the AI is told about every cuisine there is", async () => {

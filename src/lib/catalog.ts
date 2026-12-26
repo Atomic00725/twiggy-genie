@@ -54,6 +54,9 @@ const CUISINES = ["Biryani", "Chinese", "Desserts", "Healthy", "North Indian", "
 /** Words that describe a wish, not a dish. AIs are told not to search for them, but some do it anyway. */
 const WISH_WORDS = ["spicy", "mild", "hot", "light", "heavy", "cheap", "quick", "fast", "good", "best", "tasty", "vegetarian", "jain", "food", "meal", "breakfast", "lunch", "dinner", "snack"];
 
+/** An allergy among the search words: "gluten free", "without nuts", "no egg". */
+const FREE_FROM = /\b(?:no|without) (tree nuts?|[a-z]+)|\b(tree nut|[a-z]+)[ -]free\b/gi;
+
 export const searchInput = z.object({
   query: z.string().max(100).optional().describe(
     "Only words from a dish, restaurant or cuisine name, e.g. 'paneer biryani'. Never words like spicy, veg or cheap: use the filters for those",
@@ -80,7 +83,10 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   const filters = searchInput.parse(input);
   // "Pav Bhaji" is not a cuisine but a dish, so then we search for those words.
   const isCuisine = CUISINES.some((name) => name.toLowerCase().includes((filters.cuisine ?? "").toLowerCase()));
-  const query = [filters.query, isCuisine ? null : filters.cuisine].filter(Boolean).join(" ");
+  const asked = [filters.query, isCuisine ? null : filters.cuisine].filter(Boolean).join(" ");
+  // "Peanut free dessert" must not find Peanut Chikki. So those words leave the query and join the allergens.
+  const query = asked.replace(FREE_FROM, " ").trim();
+  const freeFrom = [...asked.matchAll(FREE_FROM)].map((match) => match[1] ?? match[2]);
 
   // 1. The database applies the simple filters. Only restaurants in the user's own city can deliver.
   const rows = await db.query<DishRow>(
@@ -122,7 +128,7 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   const matches = exact.length > 0 ? exact : closest;
 
   // 3. Closed restaurants and unsafe dishes come out, but we report them so the agent can explain why.
-  const avoid = { ...user, allergens: [...user.allergens, ...normaliseAllergens(filters.avoid_allergens ?? [])] };
+  const avoid = { ...user, allergens: [...user.allergens, ...normaliseAllergens([...(filters.avoid_allergens ?? []), ...freeFrom])] };
   const open = matches.filter((dish) => dish.is_open);
   const safe = open.filter((dish) => whyBlocked(dish, avoid) === null);
   const blocked = open.filter((dish) => whyBlocked(dish, avoid) !== null);
@@ -150,8 +156,9 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   }));
 
   // 5. Be honest when the result is not what was asked for.
-  const notes = wishes.map((word) => `"${word}" describes a wish, so it was not searched for. Use the filters, and check the facts of each dish.`);
+  const notes: string[] = [];
   const instead = "The names in available_here are what this user can have.";
+  if (wishes.length > 0) notes.push(`Not searched for, because it is a wish and not a name: ${wishes.join(", ")}. Use the filters, and check the facts of each dish.`);
   if (nothingMatches) notes.push(`Nothing in ${user.city} matches "${query}" with these filters. ${instead}`);
   else if (restaurants.length === 0) notes.push(`No dish fits these filters and is also open and safe for this user. ${instead}`);
   else if (best < wanted.length) {
