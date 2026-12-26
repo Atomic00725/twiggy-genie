@@ -49,11 +49,16 @@ export const etaMinutes = (dish: DishRow, user: User) => dish.prep_minutes + tra
 
 // ---------- Search ----------
 
+const CUISINES = ["Biryani", "Chinese", "Desserts", "Healthy", "North Indian", "Seafood", "South Indian", "Street Food"];
+
+/** Words that describe a wish, not a dish. AIs are told not to search for them, but some do it anyway. */
+const WISH_WORDS = ["spicy", "mild", "hot", "light", "heavy", "cheap", "quick", "fast", "good", "best", "tasty", "vegetarian", "jain", "food", "meal", "breakfast", "lunch", "dinner", "snack"];
+
 export const searchInput = z.object({
   query: z.string().max(100).optional().describe(
     "Only words from a dish, restaurant or cuisine name, e.g. 'paneer biryani'. Never words like spicy, veg or cheap: use the filters for those",
   ),
-  cuisine: z.string().max(40).optional().describe("E.g. Chinese, Biryani, Desserts, South Indian"),
+  cuisine: z.string().max(40).optional().describe(`One of: ${CUISINES.join(", ")}`),
   veg_only: z.boolean().optional().describe("Only vegetarian dishes. The user's saved diet always applies anyway"),
   max_price: z.number().positive().optional().describe("Highest price of a single dish, in rupees. Only if the user gave an amount; for 'cheap', use sort_by: price"),
   min_rating: z.number().min(0).max(5).optional().describe("Lowest restaurant rating"),
@@ -73,6 +78,9 @@ const toWords = (text: string) => (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
 
 export async function searchRestaurants(user: User, input: SearchInput) {
   const filters = searchInput.parse(input);
+  // "Pav Bhaji" is not a cuisine but a dish, so then we search for those words.
+  const isCuisine = CUISINES.some((name) => name.toLowerCase().includes((filters.cuisine ?? "").toLowerCase()));
+  const query = [filters.query, isCuisine ? null : filters.cuisine].filter(Boolean).join(" ");
 
   // 1. The database applies the simple filters. Only restaurants in the user's own city can deliver.
   const rows = await db.query<DishRow>(
@@ -86,7 +94,7 @@ export async function searchRestaurants(user: User, input: SearchInput) {
        AND ($7::boolean IS NOT TRUE OR d.veg_type = 'veg')`,
     [
       user.city,
-      filters.cuisine ?? null,
+      isCuisine ? filters.cuisine : null,
       filters.max_price ?? null,
       filters.min_rating ?? null,
       filters.min_spice ?? null,
@@ -99,7 +107,9 @@ export async function searchRestaurants(user: User, input: SearchInput) {
 
   // 2. Match the words. Dishes that have every word themselves win. If there are none, restaurant names count too,
   //    but they can mislead ("Dosa Junction 51" sells noodles), so the note below says what really matched.
-  const wanted = [...new Set(toWords(filters.query ?? ""))];
+  const words = [...new Set(toWords(query))];
+  const wishes = words.filter((word) => WISH_WORDS.includes(word));
+  const wanted = words.filter((word) => !WISH_WORDS.includes(word));
   const wordsIn = (text: string) => {
     const has = toWords(text);
     return wanted.filter((word) => has.includes(word)).length;
@@ -140,20 +150,20 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   }));
 
   // 5. Be honest when the result is not what was asked for.
-  let note: string | null = null;
+  const notes = wishes.map((word) => `"${word}" describes a wish, so it was not searched for. Use the filters, and check the facts of each dish.`);
   const instead = "The names in available_here are what this user can have.";
-  if (nothingMatches) note = `Nothing in ${user.city} matches "${filters.query}" with these filters. ${instead}`;
-  else if (restaurants.length === 0) note = `No dish fits these filters and is also open and safe for this user. ${instead}`;
+  if (nothingMatches) notes.push(`Nothing in ${user.city} matches "${query}" with these filters. ${instead}`);
+  else if (restaurants.length === 0) notes.push(`No dish fits these filters and is also open and safe for this user. ${instead}`);
   else if (best < wanted.length) {
-    note = `Nothing in ${user.city} fully matches "${filters.query}". These are only the closest results, so tell the user.`;
+    notes.push(`Nothing in ${user.city} fully matches "${query}". These are only the closest results, so tell the user.`);
   } else if (exact.length === 0) {
-    note = `No dish in ${user.city} is called "${filters.query}". Those words are only in the restaurant names, so check the dish names.`;
+    notes.push(`No dish in ${user.city} is called "${query}". Those words are only in the restaurant names, so check the dish names.`);
   }
 
   return {
     city: user.city,
     restaurants,
-    note,
+    note: notes.join(" ") || null,
     hidden_for_safety: {
       count: blocked.length,
       examples: blocked.slice(0, 3).map((dish) => `${dish.name}: ${whyBlocked(dish, avoid)}`),

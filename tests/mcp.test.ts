@@ -162,7 +162,7 @@ test("only a valid MCP token opens the server", async () => {
 
 test("an unexpected error is logged for us but hidden from the assistant", async (t) => {
   const log = t.mock.method(console, "error", () => {});
-  const reason = await refused(await connect(), "search_restaurants", { cuisine: "\u0000" }); // Postgres can't store this character
+  const reason = await refused(await connect(), "get_menu", { restaurant_id: "\u0000" }); // Postgres can't store this character
   assert.match(reason, /SERVER_ERROR: Something went wrong/);
   assert.doesNotMatch(reason, /utf|byte|encoding|postgres/i);
   assert.equal(log.mock.callCount(), 1);

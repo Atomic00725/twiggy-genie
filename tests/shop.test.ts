@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { setupDatabase } from "../db/setup";
 import { updateProfile } from "../src/lib/auth";
 import { addToCart, viewCart } from "../src/lib/cart";
-import { dishNames, getMenu, searchRestaurants, type SearchInput } from "../src/lib/catalog";
+import { dishNames, getMenu, searchInput, searchRestaurants, type SearchInput } from "../src/lib/catalog";
 import { db } from "../src/lib/db";
 import { cancelOrder, listOrders, placeOrder, previewOrder, trackOrder } from "../src/lib/orders";
 import type { User } from "../src/lib/profile";
@@ -68,6 +68,29 @@ describe("catalogue", () => {
     assert.equal(sushi.dishes.length, 0);
     assert.match(sushi.note!, /Nothing in Pune matches "sushi".*available_here/);
     assert.ok(sushi.available_here["Desserts"].includes("Gulab Jamun")); // something real to suggest instead
+  });
+
+  test("a wish or a dish name in the wrong place still finds food", async () => {
+    const user = await newUser({ city: "Mumbai", diet: "jain" });
+    // In the evals, an AI searched for a dish called "spicy", found nothing, and told the customer so.
+    const spicy = await find(user, { query: "spicy", min_spice: 3 });
+    assert.notEqual(spicy.dishes.length, 0);
+    assert.deepEqual(spicy.dishes, (await find(user, { min_spice: 3 })).dishes);
+    assert.match(spicy.note!, /"spicy" describes a wish/);
+
+    const jain = await find(user, { query: "light lunch", cuisine: "Jain" });
+    assert.ok(jain.dishes.length > 0 && jain.dishes.every((dish) => dish.jain_friendly));
+
+    const pavBhaji = await find(await newUser({ city: "Mumbai" }), { cuisine: "Pav Bhaji" });
+    assert.ok(pavBhaji.dishes.length > 0 && pavBhaji.dishes.every((dish) => dish.name.startsWith("Pav Bhaji")));
+
+    const delhi = await find(await newUser({ city: "Delhi" }), { cuisine: "South Indian" });
+    assert.equal(delhi.dishes.length, 0); // a real cuisine that nobody in Delhi cooks is still nothing
+  });
+
+  test("the AI is told about every cuisine there is", async () => {
+    const rows = await db.query<{ cuisine: string }>("SELECT DISTINCT cuisine FROM restaurants ORDER BY cuisine");
+    assert.equal(searchInput.shape.cuisine.description, `One of: ${rows.map((row) => row.cuisine).join(", ")}`);
   });
 
   test("the list of dish names is short, real, and safe for this user", async () => {
