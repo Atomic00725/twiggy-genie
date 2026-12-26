@@ -8,9 +8,10 @@ const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flas
 
 /**
  * An answer normally starts within 2 seconds, and then keeps coming. If the main model is silent for much longer,
- * the next one gets its chance. The backups may take longer, because there is nobody better left to ask.
+ * the next one gets its chance. The backups may take longer: in the evals, an overloaded one often needed 11 seconds,
+ * and there is nobody better left to ask.
  */
-const longestSilence = (model: string) => (model === MODELS[0] ? 6_000 : 20_000);
+const longestSilence = (model: string) => (model === MODELS[0] ? 6_000 : 15_000);
 
 /** A model that failed goes to the end of the queue for a minute, so it can't slow down every step of a chat. */
 const restingUntil = new Map<string, number>();

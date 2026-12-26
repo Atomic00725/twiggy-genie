@@ -138,7 +138,7 @@ test("Genie knows what this person can have before it says a word", async () => 
   gemini.script = [[say("Spicy or sweet?")]];
   await chat(await newUser({ city: "Delhi", diet: "veg" }), "something nice");
   const { system_instruction } = gemini.requests[0];
-  assert.match(system_instruction, /Language: write in English\.$/);
+  assert.match(system_instruction, /Language: write your next message in English, even if/);
   assert.match(system_instruction, /Food they can have in Delhi: .*Dal Makhani/);
   assert.doesNotMatch(system_instruction, /Butter Chicken|Dosa/); // not vegetarian, and not cooked in Delhi
 });
@@ -182,7 +182,7 @@ test("a main model that hangs is soon left for a backup, and a slow backup gets 
   gemini.script = ["silence", slowly];
   const start = Date.now();
   assert.equal((await chat(user, "hi")).text, "Hello!");
-  assert.ok(Date.now() - start < 16_000);
+  assert.ok(Date.now() - start < 15_000);
 });
 
 test("a saved chat looks the same as it did live, and a new chat starts empty", async () => {
