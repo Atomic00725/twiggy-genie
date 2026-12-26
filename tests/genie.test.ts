@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 import { DELETE as clearRoute, GET as chatRoute, POST as sendRoute } from "../src/app/api/chat/route";
 import { createToken } from "../src/lib/auth";
 import { viewCart } from "../src/lib/cart";
@@ -136,13 +137,28 @@ test("a busy model is skipped, and if all are busy the user can simply try again
   assert.equal(new Set([first, second, third]).size, 3);
   assert.equal(fourth, third); // the two busy models are left alone for a minute
 
-  gemini.script = [429, 429, 429, 429];
+  gemini.script = [429, [say("I'm back!")]];
+  assert.equal((await chat(user, "still there?")).text, "I'm back!"); // but they get another chance before Genie gives up
+
+  gemini.script = [429, 429, 429];
   const busy = await chat(user, "are you there?");
   assert.match(busy.error!, /busy right now/);
   assert.doesNotMatch(JSON.stringify(busy.events), /secret details/);
   gemini.script = [[say("Yes!")]];
   await chat(user, "hello again");
   assert.doesNotMatch(JSON.stringify(gemini.requests.at(-1)!.input), /are you there/); // the unanswered message was not saved
+});
+
+test("a main model that hangs is soon left for a backup, and a slow backup gets more time", async () => {
+  const user = await newUser();
+  const slowly = async () => {
+    await sleep(7_000);
+    return [say("Hello!")];
+  };
+  gemini.script = ["silence", slowly];
+  const start = Date.now();
+  assert.equal((await chat(user, "hi")).text, "Hello!");
+  assert.ok(Date.now() - start < 16_000);
 });
 
 test("a saved chat looks the same as it did live, and a new chat starts empty", async () => {

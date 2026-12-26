@@ -3,11 +3,16 @@ import { readLines } from "./lines";
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
-/** Tried in this order. The free tier allows each model only a few questions a minute, and some are often overloaded. */
+/** Tried in this order. The free tier allows each model only a few questions a minute and a day, and some are often overloaded. */
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"];
-const LONGEST_WAIT_MS = 10_000; // a normal answer takes 1 to 3 seconds
 
-/** A model that failed is skipped for a minute, so it can't slow down every step of a chat. */
+/**
+ * An answer normally starts within 2 seconds, and then keeps coming. If the main model is silent for much longer,
+ * the next one gets its chance. The backups may take longer, because there is nobody better left to ask.
+ */
+const longestSilence = (model: string) => (model === MODELS[0] ? 6_000 : 20_000);
+
+/** A model that failed goes to the end of the queue for a minute, so it can't slow down every step of a chat. */
 const restingUntil = new Map<string, number>();
 const isAwake = (model: string) => (restingUntil.get(model) ?? 0) < Date.now();
 
@@ -38,14 +43,16 @@ export interface Answer {
 
 /** Asks Gemini and passes on the reply's words as they arrive. If one model can't answer, the next one is tried. */
 export async function askGemini(question: Question, onText: (text: string) => void): Promise<Answer> {
-  const awake = MODELS.filter(isAwake);
-  for (const model of awake.length > 0 ? awake : MODELS) {
+  const queue = [...MODELS.filter(isAwake), ...MODELS.filter((model) => !isAwake(model))];
+  for (const model of queue) {
     let started = false;
     try {
-      return await askModel(model, question, (text) => {
+      const answer = await askModel(model, question, (text) => {
         started = true;
         onText(text);
       });
+      restingUntil.delete(model); // it works again
+      return answer;
     } catch (error) {
       console.warn(`${model} did not answer:`, error instanceof Error ? error.message : error);
       restingUntil.set(model, Date.now() + 60_000);
@@ -56,20 +63,30 @@ export async function askGemini(question: Question, onText: (text: string) => vo
 }
 
 async function askModel(model: string, question: Question, onText: (text: string) => void): Promise<Answer> {
-  const response = await fetch(process.env.GEMINI_URL ?? GEMINI_URL, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
-    body: JSON.stringify({ model, ...question, stream: true, store: false }),
-    signal: AbortSignal.timeout(LONGEST_WAIT_MS),
-  });
-  if (!response.ok || !response.body) throw new Error(`HTTP ${response.status} ${(await response.text()).slice(0, 300)}`);
+  const hangUp = new AbortController();
+  const silence = setTimeout(() => hangUp.abort(new Error("silent for too long")), longestSilence(model));
+  try {
+    const response = await fetch(process.env.GEMINI_URL ?? GEMINI_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
+      body: JSON.stringify({ model, ...question, stream: true, store: false }),
+      signal: hangUp.signal,
+    });
+    if (!response.ok || !response.body) throw new Error(`HTTP ${response.status} ${(await response.text()).slice(0, 300)}`);
+    return { model, ...(await readAnswer(response.body, onText, () => silence.refresh())) };
+  } finally {
+    clearTimeout(silence);
+  }
+}
 
-  // The answer arrives in small events: a step starts, grows piece by piece, and stops.
+/** The answer arrives in small events: a step starts, grows piece by piece, and stops. */
+async function readAnswer(body: ReadableStream<Uint8Array>, onText: (text: string) => void, onSignOfLife: () => void) {
   const steps: Step[] = [];
   const callInputs: string[] = []; // the JSON text of each tool call's input
-  for await (const line of readLines(response.body)) {
+  for await (const line of readLines(body)) {
     if (!line.startsWith("data: {")) continue;
     const event = JSON.parse(line.slice("data: ".length));
+    if (event.event_type.startsWith("step.")) onSignOfLife(); // an overloaded model also sends empty "still here" messages
 
     if (event.event_type === "step.start") steps[event.index] = event.step;
     if (event.event_type === "step.delta") {
@@ -90,7 +107,7 @@ async function askModel(model: string, question: Question, onText: (text: string
       const useful = steps.filter((step) => step.type !== "model_output" || step.content);
       if (useful.every((step) => step.type === "thought")) throw new Error("empty answer");
       const { total_input_tokens = 0, total_output_tokens = 0, total_thought_tokens = 0 } = event.interaction.usage ?? {};
-      return { steps: useful, model, tokens: { input: total_input_tokens, output: total_output_tokens + total_thought_tokens } };
+      return { steps: useful, tokens: { input: total_input_tokens, output: total_output_tokens + total_thought_tokens } };
     }
   }
   throw new Error("the answer stopped halfway");

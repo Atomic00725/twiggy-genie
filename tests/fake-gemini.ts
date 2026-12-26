@@ -4,8 +4,8 @@ import { after, before, beforeEach } from "node:test";
 import type { Question, Step } from "../src/lib/gemini";
 
 type Request = Question & { model: string };
-/** One scripted answer: steps, a function that makes steps from the request, or an HTTP error code. */
-type Answer = Step[] | ((request: Request) => Step[]) | number;
+/** One scripted answer: steps, a function that makes steps from the request, an HTTP error code, or only "still here" messages. */
+type Answer = Step[] | ((request: Request) => Step[] | Promise<Step[]>) | number | "silence";
 
 /**
  * A stand-in for Gemini. It gives the scripted answers one by one, in Gemini's real streaming format,
@@ -23,12 +23,18 @@ export function useFakeGemini() {
       fake.requests.push(request);
 
       const answer = fake.script.shift() ?? 500;
+      if (answer === "silence") {
+        res.writeHead(200, { "content-type": "text/event-stream" });
+        const stillHere = setInterval(() => res.write('event: ping\ndata: {"event_type":"ping"}\n\n'), 1_000);
+        res.on("close", () => clearInterval(stillHere));
+        return;
+      }
       if (typeof answer === "number") {
         res.writeHead(answer).end(JSON.stringify({ error: { code: "quota_exceeded", message: "secret details" } }));
         return;
       }
+      const events = toGeminiEvents(typeof answer === "function" ? await answer(request) : answer);
       res.writeHead(200, { "content-type": "text/event-stream" });
-      const events = toGeminiEvents(typeof answer === "function" ? answer(request) : answer);
       const bytes = Buffer.from(events.map((e) => `event: ${e.event_type}\ndata: ${JSON.stringify(e)}\n\n`).join(""));
       for (let i = 0; i < bytes.length; i += 50) res.write(bytes.subarray(i, i + 50)); // cut in awkward places
       res.end("event: done\ndata: [DONE]\n\n");
@@ -40,7 +46,10 @@ export function useFakeGemini() {
     fake.script = [];
     fake.requests = [];
   });
-  after(() => server.close());
+  after(() => {
+    server.closeAllConnections(); // also the silent ones
+    server.close();
+  });
   return fake;
 }
 
