@@ -173,16 +173,21 @@ test("a busy model is skipped, and if all are busy the user can simply try again
   assert.doesNotMatch(JSON.stringify(gemini.requests.at(-1)!.input), /are you there/); // the unanswered message was not saved
 });
 
-test("a main model that hangs is soon left for a backup, and a slow backup gets more time", async () => {
+test("a question that gets stuck is soon asked again, and the last round is patient", async () => {
   const user = await newUser();
-  const slowly = async () => {
-    await sleep(7_000);
-    return [say("Hello!")];
-  };
-  gemini.script = ["silence", slowly];
+  gemini.script = ["silence", 429, 429, [say("Hello!")]];
   const start = Date.now();
   assert.equal((await chat(user, "hi")).text, "Hello!");
-  assert.ok(Date.now() - start < 15_000);
+  assert.ok(Date.now() - start < 6_000);
+  const [first, , , again] = gemini.requests.map((r) => r.model);
+  assert.equal(again, first);
+
+  const slowly = async () => {
+    await sleep(5_000);
+    return [say("Sorry, I was slow.")];
+  };
+  gemini.script = [slowly, 429, 429, slowly, 429, 429, slowly];
+  assert.equal((await chat(user, "hi again")).text, "Sorry, I was slow.");
 });
 
 test("a saved chat looks the same as it did live, and a new chat starts empty", async () => {

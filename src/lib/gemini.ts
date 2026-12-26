@@ -7,11 +7,11 @@ const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interaction
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"];
 
 /**
- * An answer normally starts within 2 seconds, and then keeps coming. If the main model is silent for much longer,
- * the next one gets its chance. The backups may take longer: in the evals, an overloaded one often needed 11 seconds,
- * and there is nobody better left to ask.
+ * How long a model may stay silent, in each round of asking them all. An answer normally starts within 2 seconds.
+ * But some questions get stuck at Google for 10 seconds and more, while the same question, sent again, is answered
+ * at once. So we hang up early and ask again. Only the last round is patient: maybe everything really is that slow.
  */
-const longestSilence = (model: string) => (model === MODELS[0] ? 6_000 : 15_000);
+const PATIENCE = [4_000, 4_000, 15_000];
 
 /** A model that failed goes to the end of the queue for a minute, so it can't slow down every step of a chat. */
 const restingUntil = new Map<string, number>();
@@ -45,10 +45,11 @@ export interface Answer {
 /** Asks Gemini and passes on the reply's words as they arrive. If one model can't answer, the next one is tried. */
 export async function askGemini(question: Question, onText: (text: string) => void): Promise<Answer> {
   const queue = [...MODELS.filter(isAwake), ...MODELS.filter((model) => !isAwake(model))];
-  for (const model of queue) {
+  const attempts = PATIENCE.flatMap((patience) => queue.map((model) => ({ model, patience })));
+  for (const { model, patience } of attempts) {
     let started = false;
     try {
-      const answer = await askModel(model, question, (text) => {
+      const answer = await askModel(model, question, patience, (text) => {
         started = true;
         onText(text);
       });
@@ -63,9 +64,9 @@ export async function askGemini(question: Question, onText: (text: string) => vo
   throw new AppError("AI_BUSY", "Genie's AI is busy right now. Please try again in a minute.", 503);
 }
 
-async function askModel(model: string, question: Question, onText: (text: string) => void): Promise<Answer> {
+async function askModel(model: string, question: Question, patience: number, onText: (text: string) => void): Promise<Answer> {
   const hangUp = new AbortController();
-  const silence = setTimeout(() => hangUp.abort(new Error("silent for too long")), longestSilence(model));
+  const silence = setTimeout(() => hangUp.abort(new Error("silent for too long")), patience);
   try {
     const response = await fetch(process.env.GEMINI_URL ?? GEMINI_URL, {
       method: "POST",
