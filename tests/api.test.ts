@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { POST as evalToken } from "../src/app/api/eval/token/route";
+import { POST as mcpToken } from "../src/app/api/mcp-token/route";
 import { POST as logInRoute } from "../src/app/api/auth/login/route";
 import { POST as logOutRoute } from "../src/app/api/auth/logout/route";
 import { POST as signUpRoute } from "../src/app/api/auth/signup/route";
@@ -109,6 +110,14 @@ test("an assistant's token can shop but can't change the profile", async () => {
   const change = await call(putProfile, { diet: "nonveg", allergens: [], city: "Pune" }, assistant, "PUT");
   assert.equal(change.status, 401);
   assert.equal((await call(getCart, undefined, { cookie: `twiggy_session=${body.token}` })).status, 401);
+});
+
+test("a logged-in user can connect an assistant to their own account", async () => {
+  const { cookie } = await call(signUpRoute, person("connect@example.com"));
+  const { body } = await call(mcpToken, {}, cookieOf(cookie));
+  const assistant = { authorization: `Bearer ${body.token}` };
+  assert.equal((await call(getCart, undefined, assistant)).status, 200);
+  assert.equal((await call(mcpToken, {}, assistant)).status, 401); // a token can't make more tokens
 });
 
 test("bad requests get a clear message, not a crash", async () => {
