@@ -12,7 +12,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:setup": "tsx scripts/setup-db.ts",
-    "test": "tsx --test tests/rules.test.ts tests/shop.test.ts tests/api.test.ts tests/mcp.test.ts tests/genie.test.ts tests/turns.test.ts"
+    "evals": "tsx evals/run.ts",
+    "test": "tsx --test tests/rules.test.ts tests/shop.test.ts tests/api.test.ts tests/mcp.test.ts tests/genie.test.ts tests/turns.test.ts tests/evals.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
