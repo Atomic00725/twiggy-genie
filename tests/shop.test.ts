@@ -271,7 +271,9 @@ describe("ordering", () => {
     await addToCart(user, { dish_id: "D0001" }); // cooks in 10 minutes
     const second = await place();
     await rewind(second, 5);
-    assert.equal((await trackOrder(user, second)).status, "PREPARING");
+    const cooking = await trackOrder(user, second);
+    assert.equal(cooking.status, "PREPARING");
+    assert.match(cooking.status_in_words, /cooking the food/); // nothing here could make an AI say "it's on its way"
     await rewind(second, 11);
     assert.equal((await trackOrder(user, second)).status, "OUT_FOR_DELIVERY");
     await fails(cancelOrder(user, second), "TOO_LATE");

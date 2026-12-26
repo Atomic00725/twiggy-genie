@@ -78,6 +78,7 @@ const cart = z.object({
 const order = z.object({
   order_id: z.string(),
   status: z.enum([...STAGES, "CANCELLED"]),
+  status_in_words: z.string().describe("Tell the user this, and not more"),
   minutes_left: z.number(),
   restaurant: restaurantRef,
   items: z.array(z.object({ dish_id: z.string(), name: z.string(), price: z.number(), quantity: z.number() })),

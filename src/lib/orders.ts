@@ -145,6 +145,16 @@ async function saveOrder(tx: Sql, user: User, cart: Cart, confirmationId: string
 
 // ---------- After ordering ----------
 
+/** Each status in plain words. An AI that only saw "ACCEPTED" told people that their food was on its way. */
+const IN_WORDS = {
+  PLACED: "The restaurant has the order, but has not accepted it yet",
+  ACCEPTED: "The restaurant has accepted the order and will start cooking soon",
+  PREPARING: "The restaurant is cooking the food",
+  OUT_FOR_DELIVERY: "The food is on its way",
+  DELIVERED: "The food has arrived",
+  CANCELLED: "The order is cancelled",
+};
+
 interface OrderRow extends Trip {
   id: string;
   restaurant_id: string;
@@ -167,11 +177,13 @@ async function findOrders(sql: Sql, user: User, orderId: string | null, limit: n
     [user.id, orderId, limit],
   );
   return rows.map((row) => {
-    const { status, minutes_left } = simulate(row);
+    const now = simulate(row);
+    const status: keyof typeof IN_WORDS = row.cancelled_at ? "CANCELLED" : now.status;
     return {
       order_id: row.id,
-      status: row.cancelled_at ? ("CANCELLED" as const) : status,
-      minutes_left: row.cancelled_at ? 0 : minutes_left,
+      status,
+      status_in_words: IN_WORDS[status],
+      minutes_left: row.cancelled_at ? 0 : now.minutes_left,
       restaurant: { restaurant_id: row.restaurant_id, name: row.restaurant_name },
       items: row.items,
       total: row.total,
