@@ -1,0 +1,106 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+.form label {
+  display: grid;
+  gap: 5px;
+  font-weight: 500;
+}
+.form input:not([type="radio"], [type="checkbox"]),
+.form select {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 1.5px solid #b9cbbc;
+  border-radius: 9px;
+  background: #fff;
+  font-weight: 400;
+}
+.form input:not([type="radio"], [type="checkbox"]):hover,
+.form select:hover {
+  border-color: var(--leaf);
+}
+
+.form select {
+  padding-right: 34px;
+  appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b6340' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 13px center;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1.5px dashed var(--line);
+}
+.tabs button {
+  min-height: 48px;
+  border: 0;
+  border-bottom: 4px solid #0000;
+  background: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: var(--turmeric);
+  color: var(--ink);
+}
+
+/* Radio buttons and checkboxes that look like chips. The real input is invisible but still works with a keyboard. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+.chips legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 500;
+}
+.chips label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 1.5px solid #b9cbbc;
+  border-radius: 9px;
+  font-weight: 400;
+}
+.chips input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.chips svg {
+  display: block;
+}
+.chips label:hover {
+  border-color: var(--leaf);
+}
+.chips label:has(:checked) {
+  border-color: var(--leaf);
+  background: var(--leaf-pale);
+  font-weight: 600;
+}
+.avoid label:has(:checked) {
+  border-color: var(--chili);
+  background: var(--chili-pale);
+  text-decoration: line-through 2px var(--chili);
+}
+.chips label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

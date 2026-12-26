@@ -46,7 +46,7 @@ export async function readJson(req: Request): Promise<unknown> {
 
 // ---------- Who is calling? ----------
 
-const COOKIE = "twiggy_session";
+export const COOKIE = "twiggy_session";
 const WEEK_IN_SECONDS = 7 * 24 * 60 * 60;
 
 const cookieToken = (req: Request) => req.headers.get("cookie")?.match(/(?:^|;\s*)twiggy_session=([^;]+)/)?.[1];

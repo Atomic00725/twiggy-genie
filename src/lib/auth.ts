@@ -118,14 +118,14 @@ export async function updateProfile(user: User, input: z.infer<typeof profileInp
   return updated;
 }
 
-/** For POST /api/eval/token: a fresh throwaway user with this profile. Test users older than a week are cleared out. */
-export async function createTestUser(input: z.infer<typeof profileInput>): Promise<User> {
+/** A fresh throwaway user, for the evals and for "Try it without an account". Those older than a week are cleared out. */
+export async function createTestUser(input: z.infer<typeof profileInput>, name = "Test user"): Promise<User> {
   await db.query("DELETE FROM users WHERE is_test AND created_at < now() - interval '7 days'");
   const [user] = await db.query<User>(
     `INSERT INTO users AS u (name, is_test, diet, allergens, budget, city, area, address, lat, lng)
-     VALUES ('Test user', true, $1, $2, $3, $4, $5, $6, $7, $8)
+     VALUES ($1, true, $2, $3, $4, $5, $6, $7, $8, $9)
      RETURNING ${USER_COLUMNS}`,
-    profileValues(toProfile(input)),
+    [name, ...profileValues(toProfile(input))],
   );
   return user;
 }
