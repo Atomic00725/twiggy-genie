@@ -76,7 +76,11 @@ export async function placeOrder(user: User, confirmationId: string) {
       throw new AppError("CONFIRMATION_INVALID", "This confirmation id is not valid. Call preview_order first.", 409);
     }
     if (confirmation.used) {
-      throw new AppError("CONFIRMATION_USED", "This confirmation id was already used. Call preview_order again.", 409);
+      throw new AppError(
+        "CONFIRMATION_USED",
+        "This confirmation id was already used. Call track_order to see if the order went through.",
+        409,
+      );
     }
     if (confirmation.expired) {
       throw new AppError("CONFIRMATION_EXPIRED", "This confirmation id has expired. Call preview_order again.", 409);

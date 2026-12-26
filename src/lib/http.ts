@@ -1,6 +1,5 @@
-import { ZodError } from "zod";
 import { createToken, deleteToken, userFromToken } from "./auth";
-import { AppError } from "./errors";
+import { AppError, publicError } from "./errors";
 import type { User } from "./profile";
 
 type Params = Record<string, string>;
@@ -13,7 +12,8 @@ export function publicRoute(handler: (req: Request, params: Params) => Promise<u
       const result = await handler(req, await context.params);
       return result instanceof Response ? result : Response.json(result);
     } catch (error) {
-      return errorResponse(error);
+      const { code, message, status } = publicError(error);
+      return Response.json({ error: { code, message } }, { status });
     }
   };
 }
@@ -34,18 +34,6 @@ export function websiteRoute(handler: (user: User, req: Request, params: Params)
     if (!user) throw new AppError("NOT_LOGGED_IN", "Please log in on the website first.", 401);
     return handler(user, req, params);
   });
-}
-
-function errorResponse(error: unknown): Response {
-  const send = (code: string, message: string, status: number) => Response.json({ error: { code, message } }, { status });
-
-  if (error instanceof AppError) return send(error.code, error.message, error.status);
-  if (error instanceof ZodError) {
-    const [issue] = error.issues;
-    return send("BAD_INPUT", `${issue.path.join(".") || "body"}: ${issue.message}`, 400);
-  }
-  console.error(error); // details stay in our logs, not in the response
-  return send("SERVER_ERROR", "Something went wrong on our side. Please try again.", 500);
 }
 
 export async function readJson(req: Request): Promise<unknown> {
