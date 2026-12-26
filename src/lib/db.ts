@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { Pool, type PoolClient } from "pg";
 
 /** Anything we can send SQL to: the shared pool, or one connection inside a transaction. */
@@ -16,10 +17,13 @@ function getPool(): Pool {
       // Neon's link says "require". Asking for "verify-full" also checks that we are really talking to Neon.
       connectionString: connectionString.replace("sslmode=require", "sslmode=verify-full"),
       max: Number(process.env.DATABASE_POOL_MAX ?? 5),
-      idleTimeoutMillis: 10_000,
+      idleTimeoutMillis: 5_000,
     });
     // Neon sleeps when idle and drops open connections. Without this line that would crash the server.
     pool.on("error", (error) => console.error("Database connection dropped:", error.message));
+    // Vercel pauses the app between requests. This closes idle connections first, so none is left dead.
+    // On any other computer it does nothing.
+    attachDatabasePool(pool);
   }
   return pool;
 }
