@@ -39,11 +39,14 @@ export function listen(onWords: (words: string) => void, onEnd: (problem: string
     onEnd(CANT_LISTEN);
     return () => {};
   }
-  let problem = "";
+  let problem = PROBLEMS["no-speech"]; // until there are words
   const recognition = new Recognizer();
   recognition.lang = navigator.language.startsWith("hi") ? "hi-IN" : "en-IN";
   recognition.interimResults = true;
-  recognition.onresult = ({ results }) => onWords([...results].map((result) => result[0].transcript).join(""));
+  recognition.onresult = ({ results }) => {
+    problem = "";
+    onWords([...results].map((result) => result[0].transcript).join(""));
+  };
   recognition.onerror = ({ error }) => (problem = PROBLEMS[error] ?? CANT_LISTEN);
   recognition.onend = () => onEnd(problem);
   recognition.start();

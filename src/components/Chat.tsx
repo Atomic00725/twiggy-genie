@@ -92,6 +92,7 @@ export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
   }
 
   async function newChat() {
+    stopSpeaking();
     await api("DELETE", "/api/chat");
     setEvents([]);
   }
