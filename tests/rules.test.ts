@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { distanceKm, findCity, travelMinutes } from "../src/lib/geo";
 import { normaliseAllergens } from "../src/lib/profile";
-import { reasonsToAskAgain, uncheckedAllergens, whyBlocked, type DishFacts } from "../src/lib/rules";
+import { reasonsToAskAgain, uncheckedAllergens, whyBlocked, type DishFacts, saysYes } from "../src/lib/rules";
 import { simulate } from "../src/lib/simulator";
 
 const dish = (facts: Partial<DishFacts> = {}): DishFacts => ({ veg_type: "veg", jain_friendly: false, allergens: [], ...facts });
@@ -66,4 +66,13 @@ test("an order moves through every stage in the right order", () => {
   assert.deepEqual(after(35), { status: "DELIVERED", minutes_left: 0 });
   assert.equal(after(5).minutes_left, 30);
   assert.equal(after(-1).status, "PLACED"); // the two clocks may differ slightly
+});
+
+test("only a clear yes counts as a yes", () => {
+  for (const yes of ["yes", "Yes!", "ok place the order", "Yes, order it", "sure, go ahead", "haan ji", "theek hai, kar do", "perfect", "y", "हाँ, कर दो"]) {
+    assert.equal(saysYes(yes), true, yes);
+  }
+  for (const no of ["", "no", "don't order it", "yes but make it two", "ok, change the dosa", "wait", "is it spicy?", "nahi", "two please", "yesterday", "Show me a preview of my cart", "are you sure it has no peanuts", "ok?", "Genie ji, show me desserts", "हाँ लेकिन दो"]) {
+    assert.equal(saysYes(no), false, no);
+  }
 });

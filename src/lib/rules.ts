@@ -3,6 +3,7 @@
  * or tricked AI model still can't get past them.
  */
 import { ALLERGENS, type Profile } from "./profile";
+import { rupees } from "./rupees";
 
 /** The facts about a dish that the rules look at. */
 export interface DishFacts {
@@ -36,9 +37,22 @@ export const ASK_AGAIN_ABOVE = 2000;
 /** Reasons to ask the user one more time before ordering. An empty list means one "yes" is enough. */
 export function reasonsToAskAgain(total: number, user: Pick<Profile, "budget">): string[] {
   const reasons: string[] = [];
-  if (total > ASK_AGAIN_ABOVE) reasons.push(`the total of ₹${total} is above ₹${ASK_AGAIN_ABOVE}`);
+  if (total > ASK_AGAIN_ABOVE) reasons.push(`the total of ${rupees(total)} is above ${rupees(ASK_AGAIN_ABOVE)}`);
   if (user.budget !== null && total > user.budget) {
-    reasons.push(`the total of ₹${total} is above your budget of ₹${user.budget}`);
+    reasons.push(`the total of ${rupees(total)} is above your budget of ${rupees(user.budget)}`);
   }
   return reasons;
+}
+
+const YES = /^y$|\b(yes|yess+|yeah|yep|yup|sure|ok|okay|confirm|confirmed|go ahead|go for it|proceed|do it|order (it|now|this|them)|place (it|((the|my) )?order)|sounds good|looks good|perfect|haan|haa|han|theek hai|thik hai|kar do|kardo|chalega|bilkul)\b|हाँ|हां|ठीक है|कर दो/i;
+
+/** Words that turn a "yes" into a change, a question or a no. */
+const NOT_JUST_YES = /\?|\b(no|not|don'?t|wait|stop|later|cancel|but|instead|change|swap|replace|remove|add|make|is|are|does|what|which|how|why|nahi|nahin|mat|ruko|kya|kitna|kitne|lekin)\b|नहीं|मत|रुको|लेकिन|क्या/i;
+
+/**
+ * Is this message a clear "yes, order it"? "Yes, but make it two" is not: that is a change, and needs a new preview.
+ * When in doubt the answer is no. The worst case is that Genie asks once more.
+ */
+export function saysYes(message: string): boolean {
+  return YES.test(message.trim()) && !NOT_JUST_YES.test(message);
 }

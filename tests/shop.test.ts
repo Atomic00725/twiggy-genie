@@ -69,6 +69,16 @@ describe("catalogue", () => {
     assert.ok(sushi.cuisines_available.includes("Desserts"));
   });
 
+  test("a restaurant's name can't pass as a dish", async () => {
+    const bengaluru = await searchRestaurants(await newUser(), { query: "dosa", limit: 10 });
+    assert.equal(bengaluru.note, null);
+    assert.ok(bengaluru.restaurants.every((r) => r.dishes.every((dish) => /dosa/i.test(dish.name))));
+
+    // Delhi has "Dosa Junction 51", which sells Chinese food, but no dosa.
+    const delhi = await searchRestaurants(await newUser({ city: "Delhi" }), { query: "dosa" });
+    assert.match(delhi.note!, /only in the restaurant names/);
+  });
+
   test("an unsafe match is hidden but explained (sample request 3)", async () => {
     const { dishes, hidden_for_safety } = await find(await newUser({ city: "Chennai", allergens: ["shellfish"] }), {
       query: "prawn curry",
@@ -195,7 +205,7 @@ describe("ordering", () => {
   test("above ₹2,000 the first yes is not enough", async () => {
     const user = await shopper({}, 6); // 6 x 343 = 2058
     const preview = await previewOrder(user);
-    assert.match(preview.warnings[0], /2000/);
+    assert.match(preview.warnings[0], /above ₹2,000/);
 
     const asked = await placeOrder(user, preview.confirmation_id);
     assert.ok(asked.status === "NEEDS_SECOND_YES");

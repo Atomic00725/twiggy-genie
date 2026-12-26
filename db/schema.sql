@@ -105,3 +105,12 @@ CREATE TABLE IF NOT EXISTS order_items (
   quantity  integer NOT NULL,
   PRIMARY KEY (order_id, dish_id)
 );
+
+-- Genie's chats, one row per step: what the user said, each tool call, its result, and Genie's reply.
+CREATE TABLE IF NOT EXISTS chat_steps (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- also keeps the steps in order
+  user_id     uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  step        jsonb NOT NULL,                                   -- in Gemini's own format, so it can be sent back as it is
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS chat_steps_user_idx ON chat_steps (user_id, id);

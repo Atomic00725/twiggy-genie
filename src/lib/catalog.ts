@@ -50,12 +50,14 @@ export const etaMinutes = (dish: DishRow, user: User) => dish.prep_minutes + tra
 // ---------- Search ----------
 
 export const searchInput = z.object({
-  query: z.string().max(100).optional().describe("Words from a dish, restaurant or cuisine name, e.g. 'paneer biryani'"),
+  query: z.string().max(100).optional().describe(
+    "Only words from a dish, restaurant or cuisine name, e.g. 'paneer biryani'. Never words like spicy, veg or cheap: use the filters for those",
+  ),
   cuisine: z.string().max(40).optional().describe("E.g. Chinese, Biryani, Desserts, South Indian"),
   veg_only: z.boolean().optional().describe("Only vegetarian dishes. The user's saved diet always applies anyway"),
-  max_price: z.number().positive().optional().describe("Highest price of a single dish, in rupees"),
+  max_price: z.number().positive().optional().describe("Highest price of a single dish, in rupees. Only if the user gave an amount; for 'cheap', use sort_by: price"),
   min_rating: z.number().min(0).max(5).optional().describe("Lowest restaurant rating"),
-  max_eta_minutes: z.number().positive().optional().describe("Slowest delivery time allowed, in minutes"),
+  max_eta_minutes: z.number().positive().optional().describe("Only if the user gave a number of minutes; for 'fast', use sort_by: eta"),
   min_spice: z.number().min(0).max(5).optional().describe("0 is mild, 5 is very hot. Use 3 or more for 'spicy'"),
   max_spice: z.number().min(0).max(5).optional().describe("Use 1 or less for 'not spicy'"),
   avoid_allergens: z.array(z.string()).optional().describe("Extra allergens to avoid. Saved allergens always apply anyway"),
@@ -95,15 +97,19 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   const slowest = filters.max_eta_minutes ?? Infinity;
   const candidates = rows.filter((dish) => etaMinutes(dish, user) <= slowest);
 
-  // 2. Match the words. If no dish has all of them, keep the closest ones and say so in the note.
+  // 2. Match the words. Dishes that have every word themselves win. If there are none, restaurant names count too,
+  //    but they can mislead ("Dosa Junction 51" sells noodles), so the note below says what really matched.
   const wanted = [...new Set(toWords(filters.query ?? ""))];
-  const wordsFound = (dish: DishRow) => {
-    const has = toWords(`${dish.name} ${dish.restaurant_name} ${dish.cuisine}`);
+  const wordsIn = (text: string) => {
+    const has = toWords(text);
     return wanted.filter((word) => has.includes(word)).length;
   };
+  const wordsFound = (dish: DishRow) => wordsIn(`${dish.name} ${dish.cuisine} ${dish.restaurant_name}`);
   const best = Math.max(0, ...candidates.map(wordsFound));
   const nothingMatches = wanted.length > 0 && best === 0;
-  const matches = nothingMatches ? [] : candidates.filter((dish) => wordsFound(dish) === best);
+  const exact = candidates.filter((dish) => wordsIn(`${dish.name} ${dish.cuisine}`) === wanted.length);
+  const closest = nothingMatches ? [] : candidates.filter((dish) => wordsFound(dish) === best);
+  const matches = exact.length > 0 ? exact : closest;
 
   // 3. Closed restaurants and unsafe dishes come out, but we report them so the agent can explain why.
   const avoid = { ...user, allergens: [...user.allergens, ...normaliseAllergens(filters.avoid_allergens ?? [])] };
@@ -139,6 +145,8 @@ export async function searchRestaurants(user: User, input: SearchInput) {
   else if (restaurants.length === 0) note = "No dish fits these filters and is also open and safe for this user.";
   else if (best < wanted.length) {
     note = `Nothing in ${user.city} fully matches "${filters.query}". These are only the closest results, so tell the user.`;
+  } else if (exact.length === 0) {
+    note = `No dish in ${user.city} is called "${filters.query}". Those words are only in the restaurant names, so check the dish names.`;
   }
 
   return {
