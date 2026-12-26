@@ -39,7 +39,7 @@ export function reasonsToAskAgain(total: number, user: Pick<Profile, "budget">):
   const reasons: string[] = [];
   if (total > ASK_AGAIN_ABOVE) reasons.push(`the total of ${rupees(total)} is above ${rupees(ASK_AGAIN_ABOVE)}`);
   if (user.budget !== null && total > user.budget) {
-    reasons.push(`the total of ${rupees(total)} is above your budget of ${rupees(user.budget)}`);
+    reasons.push(`the total of ${rupees(total)} is ${rupees(total - user.budget)} above your budget of ${rupees(user.budget)}`);
   }
   return reasons;
 }

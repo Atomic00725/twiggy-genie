@@ -128,6 +128,7 @@ The second round of fixes:
 
 - The backup model searched for a dish *called* "spicy", found nothing, and told the customer so. The search now leaves out words that describe a wish, and says so in its note. That helps every AI that uses the MCP server.
 - In the third run, the AI typed "gluten free" into the search words. Trying more of those, I saw that "peanut free dessert" found Peanut Chikki if the allergy was not saved in the profile. Such words now count as an allergy.
+- When I tried it myself, Genie said that a cart of ₹818 was "₹818 above the budget of ₹500". The shop now does that sum, and Genie only has to repeat it.
 - It still answered English in Hinglish, because it copied the chat before. The instruction now says "even if the chat before it is in another language".
 
 Every conversation with its verdict: [first run](evals/runs/before.md), [second run](evals/runs/second.md), [third run](evals/runs/third.md). The full recordings are next to them, so `npm run evals -- --name before` judges them again without asking the AI anything.

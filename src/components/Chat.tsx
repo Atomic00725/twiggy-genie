@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { SHOW_PREVIEW } from "@/lib/buttons";
 import type { Cart } from "@/lib/cart";
 import type { ChatEvent } from "@/lib/chat";
 import { readLines } from "@/lib/lines";
@@ -93,7 +94,7 @@ export function Chat({ user, savedEvents, savedCart }: { user: User; savedEvents
           className="button"
           onClick={() => {
             cartSheet.current?.close();
-            send("Show me a preview of my cart");
+            send(SHOW_PREVIEW);
           }}
         >
           Order this

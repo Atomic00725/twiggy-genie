@@ -1,3 +1,4 @@
+import { ORDER_IT } from "@/lib/buttons";
 import { Bill } from "./Bill";
 import styles from "./Chat.module.css";
 import { Wisp } from "./Logo";
@@ -77,8 +78,8 @@ function Words({ text }: { text: string }) {
 function Answers({ onSend, onEdit }: Pick<Props, "onSend" | "onEdit">) {
   return (
     <div className={styles.answers}>
-      <button className="button order" onClick={() => onSend("Yes, order it")}>
-        Yes, order it
+      <button className="button order" onClick={() => onSend(ORDER_IT)}>
+        {ORDER_IT}
       </button>
       <button className="button quiet" onClick={onEdit}>
         Change something

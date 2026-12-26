@@ -1,3 +1,4 @@
+import { SHOW_PREVIEW } from "./buttons";
 import { saysYes } from "./rules";
 
 /** Hindi words in English letters. One of them is enough to know that a message is Hinglish. */
@@ -9,8 +10,8 @@ const HINDI_WORDS =
  * but in the evals the model sometimes answered plain English in Hinglish. So this is now decided in code.
  */
 export function languageOf(messages: string[]): string {
-  // "Yes, order it" is the text of a button, so a plain yes says nothing. Then the message before it counts.
-  const typed = messages.findLast((message) => HINDI_WORDS.test(message) || !saysYes(message)) ?? "";
+  // A plain "yes" and the text of a button say nothing. Then the message before it counts.
+  const typed = messages.findLast((text) => HINDI_WORDS.test(text) || !(saysYes(text) || text === SHOW_PREVIEW)) ?? "";
   if (HINDI_WORDS.test(typed)) return "Hinglish, which is Hindi in English letters";
   const letters = typed.replace(/[^\p{L}]/gu, "");
   return /^[a-z]*$/i.test(letters) ? "English" : "the language of their latest message";
