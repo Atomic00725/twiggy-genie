@@ -18,7 +18,7 @@ interface Recognition {
 declare global {
   interface Window {
     SpeechRecognition?: new () => Recognition;
-    webkitSpeechRecognition?: new () => Recognition; // its name in Chrome, Edge and Safari
+    webkitSpeechRecognition?: new () => Recognition; // its older name, and the only one that many browsers know
   }
 }
 
