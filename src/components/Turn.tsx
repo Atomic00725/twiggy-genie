@@ -2,10 +2,12 @@ import { ORDER_IT } from "@/lib/buttons";
 import { Bill } from "./Bill";
 import styles from "./Chat.module.css";
 import { Wisp } from "./Logo";
-import { cardOf, describeStep, type Order, type Placed, type Preview, type ToolStep, type Turn } from "./turns";
+import { OrderCard } from "./OrderCard";
+import { cardOf, describeStep, orderIn, type Order, type Placed, type Preview, type ToolStep, type Turn } from "./turns";
 
 interface Props {
   turn: Turn;
+  orders: Order[];
   working: boolean;
   canAnswer: boolean;
   onSend: (message: string) => void;
@@ -14,7 +16,7 @@ interface Props {
 }
 
 /** Draws one turn: the question, each tool call, Genie's words, and a card with the result. */
-export function TurnView({ turn, working, canAnswer, onSend, onEdit, onRetry }: Props) {
+export function TurnView({ turn, orders, working, canAnswer, onSend, onEdit, onRetry }: Props) {
   const card = working ? undefined : cardOf(turn);
   return (
     <li className={styles.turn}>
@@ -39,7 +41,11 @@ export function TurnView({ turn, working, canAnswer, onSend, onEdit, onRetry }: 
               </button>
             </div>
           )}
-          {card && <Card step={card}>{canAnswer && <Answers onSend={onSend} onEdit={onEdit} />}</Card>}
+          {card && (
+            <Card step={card} orders={orders}>
+              {canAnswer && <Answers onSend={onSend} onEdit={onEdit} />}
+            </Card>
+          )}
         </div>
       </div>
     </li>
@@ -88,16 +94,7 @@ function Answers({ onSend, onEdit }: Pick<Props, "onSend" | "onEdit">) {
   );
 }
 
-const STAMPS = {
-  PLACED: "Ordered",
-  ACCEPTED: "Accepted",
-  PREPARING: "Cooking",
-  OUT_FOR_DELIVERY: "On its way",
-  DELIVERED: "Delivered",
-  CANCELLED: "Cancelled",
-};
-
-function Card({ step, children }: { step: ToolStep; children: React.ReactNode }) {
+function Card({ step, orders, children }: { step: ToolStep; orders: Order[]; children: React.ReactNode }) {
   if (step.name === "preview_order") {
     const { restaurant, items, total, eta_minutes, deliver_to, warnings } = step.result as Preview;
     return (
@@ -115,23 +112,14 @@ function Card({ step, children }: { step: ToolStep; children: React.ReactNode })
     );
   }
 
-  const placed = step.result as Placed;
-  if (placed.status === "NEEDS_SECOND_YES") {
-    return (
-      <div className={styles.again}>
-        <p>{placed.message.split(". ")[0]}.</p>
-        {children}
-      </div>
-    );
-  }
+  const order = orderIn(step.result);
+  if (order) return <OrderCard order={orders.find((newer) => newer.order_id === order.order_id) ?? order} />;
 
-  const order = step.name === "place_order" ? placed.order : (step.result as unknown as Order);
+  const { message } = step.result as Extract<Placed, { status: "NEEDS_SECOND_YES" }>;
   return (
-    <Bill restaurant={order.restaurant.name} items={order.items} total={order.total} stamp={STAMPS[order.status]}>
-      <p>
-        {order.minutes_left > 0 ? `Arrives in about ${order.minutes_left} minutes at` : "Address:"} {order.deliver_to}
-      </p>
-      <p>Order number {order.order_id}</p>
-    </Bill>
+    <div className={styles.again}>
+      <p>{message.split(". ")[0]}.</p>
+      {children}
+    </div>
   );
 }

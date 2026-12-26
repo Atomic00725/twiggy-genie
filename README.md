@@ -20,11 +20,13 @@ Some messages to try:
 - `Something nice`: there is nothing to go on, so Genie asks one question first
 - `Kuch halka chahiye, jaldi`: Hinglish works too
 
+After you order, the bill in the chat follows the food by itself: accepted, cooking, on its way, delivered. The kitchen and the rider are simulated, 10 times faster than in real life, so a 20-minute order arrives in 2 minutes.
+
 Every tool call shows up as one line while Genie works. Click a line to see exactly what Genie sent and what the shop answered.
 
 Genie runs on Gemini's free tier. For all visitors together, that is 15 questions to the AI a minute, enough for about 3 orders, and 500 a day for the main model. After that, a backup model answers. If that one is busy too, Genie says so and offers to try again.
 
-**How it works:** [src/lib/genie.ts](src/lib/genie.ts) sends the chat and the 8 tools to Gemini, runs the tools that Gemini asks for, sends back the results, and repeats until Gemini answers in words. [src/lib/gemini.ts](src/lib/gemini.ts) tries a second and a third model if the first one doesn't answer. [src/components/turns.ts](src/components/turns.ts) turns the stream of events into what you see.
+**How it works:** [src/lib/genie.ts](src/lib/genie.ts) sends the chat and the 8 tools to Gemini, runs the tools that Gemini asks for, sends back the results, and repeats until Gemini answers in words. [src/lib/gemini.ts](src/lib/gemini.ts) tries a second and a third model if the first one doesn't answer. [src/components/turns.ts](src/components/turns.ts) turns the stream of events into what you see. After an order, the page keeps one connection open, and [src/lib/live.ts](src/lib/live.ts) sends every change of the order over it (server-sent events).
 
 ## Try the MCP server
 
@@ -163,7 +165,7 @@ npm test                     # uses its own in-memory Postgres and a stand-in fo
 | M6 | Evals | Done, see [the results](#evals) |
 | G1 | Streaming replies with visible tool calls | Done |
 | G2 | Memory of past orders | Not started |
-| G3 | Live order tracking in the chat | Not started |
+| G3 | Live order tracking in the chat | Done |
 
 **Test logins:** press **Try it without an account** on the live link. Each visitor gets a new guest account, so nobody shares a cart. For the MCP server, use a test token.
 
@@ -173,7 +175,7 @@ I built this with Claude Code.
 
 - **My part:** I chose Vercel, Neon and Gemini, approved the plan, and decide what gets built next.
 - **Claude's part:** it proposed the plan and wrote the code, the tests and this README.
-- **How the work was checked:** 78 automated tests, recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
+- **How the work was checked:** 81 automated tests, recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
 - **Mistakes that the checks caught, all fixed:**
   - A word like "constructor" typed as a city crashed the server.
   - The MCP library would have shown raw error text to the assistant.

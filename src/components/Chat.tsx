@@ -14,12 +14,21 @@ import { SideDishes } from "./LeafMeal";
 import { Logo, Wisp } from "./Logo";
 import { ProfileDialog } from "./ProfileDialog";
 import { TurnView } from "./Turn";
-import { cardOf, toTurns, waitsForYes } from "./turns";
+import { cardOf, orderIn, toTurns, waitsForYes, type Order } from "./turns";
+import { useLiveOrders } from "./useLiveOrders";
+
+interface Props {
+  user: User;
+  savedEvents: ChatEvent[];
+  savedCart: Cart;
+  savedOrders: Order[];
+}
 
 /** The chat with Genie, next to the live cart. */
-export function Chat({ user, savedEvents, savedCart }: { user: User; savedEvents: ChatEvent[]; savedCart: Cart }) {
+export function Chat({ user, savedEvents, savedCart, savedOrders }: Props) {
   const [events, setEvents] = useState(savedEvents);
   const [cart, setCart] = useState(savedCart);
+  const [orders, updateOrder] = useLiveOrders(savedOrders);
   const [cartError, setCartError] = useState("");
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -36,6 +45,10 @@ export function Chat({ user, savedEvents, savedCart }: { user: User; savedEvents
     const show = (event: ChatEvent) => {
       setEvents((old) => [...old, event]);
       if (event.type === "cart") setCart(event.cart);
+      if (event.type === "tool_end") {
+        const order = orderIn(event.result);
+        if (order) updateOrder(order);
+      }
       if (event.type === "done" || event.type === "error") finished = true;
     };
     setBusy(true);
@@ -130,6 +143,7 @@ export function Chat({ user, savedEvents, savedCart }: { user: User; savedEvents
                   <TurnView
                     key={i}
                     turn={turn}
+                    orders={orders}
                     working={busy && isLast}
                     canAnswer={canAnswer && isLast}
                     onSend={send}

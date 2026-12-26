@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cardOf, describeStep, toTurns, waitsForYes } from "../src/components/turns";
+import { cardOf, describeStep, orderIn, toTurns, waitsForYes } from "../src/components/turns";
 import type { Cart } from "../src/lib/cart";
 import type { ChatEvent } from "../src/lib/chat";
 
@@ -34,4 +34,13 @@ test("the yes button is only there while the preview still matches the cart", ()
   assert.equal(waitsForYes(card, { ...cart, problems: ["Paneer can't be ordered: it contains dairy."] }), false, "the user added an allergy");
   assert.equal(waitsForYes({ id: "c", name: "place_order", input: {}, result: { status: "PLACED", total: 343 } }, cart), false, "already ordered");
   assert.equal(waitsForYes(undefined, cart), false, "no card at all");
+});
+
+test("the live card finds the order in the answer of every tool that has one", () => {
+  const order = { order_id: "ORD-1", status: "PLACED" };
+  assert.equal(orderIn({ status: "PLACED", order }), order); // place_order
+  assert.equal(orderIn(order), order); // track_order and cancel_order
+  assert.equal(orderIn({ status: "NEEDS_SECOND_YES", total: 2500 }), undefined);
+  assert.equal(orderIn({ confirmation_id: "conf_1", total: 343 }), undefined); // a preview is not an order
+  assert.equal(orderIn(undefined), undefined); // a refused tool call
 });

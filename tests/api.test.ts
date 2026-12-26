@@ -6,11 +6,13 @@ import { POST as logInRoute } from "../src/app/api/auth/login/route";
 import { POST as logOutRoute } from "../src/app/api/auth/logout/route";
 import { POST as signUpRoute } from "../src/app/api/auth/signup/route";
 import { GET as getCart, POST as postCart } from "../src/app/api/cart/route";
+import { GET as followRoute } from "../src/app/api/orders/live/route";
 import { GET as getProfile, PUT as putProfile } from "../src/app/api/profile/route";
 import { GET as search } from "../src/app/api/restaurants/route";
+import { createToken } from "../src/lib/auth";
 import { addToCart } from "../src/lib/cart";
 import { db } from "../src/lib/db";
-import { listOrders, placeOrder, previewOrder } from "../src/lib/orders";
+import { cancelOrder, listOrders, placeOrder, previewOrder } from "../src/lib/orders";
 import { newUser, useTestDatabase } from "./database";
 
 useTestDatabase();
@@ -101,6 +103,22 @@ test("week-old test users are cleared with everything they own, and real users a
   assert.equal((await listOrders(old)).length, 0);
   assert.equal((await db.query("SELECT 1 FROM users WHERE id = $1", [old.id])).length, 0);
   assert.equal((await db.query("SELECT 1 FROM users WHERE email = 'keep@example.com'")).length, 1);
+});
+
+test("live tracking is a private stream of events that ends by itself", async () => {
+  const open = (headers: Record<string, string>) =>
+    followRoute(new Request("http://localhost/", { headers }), { params: Promise.resolve({}) });
+  assert.equal((await open({})).status, 401);
+
+  const user = await newUser();
+  await addToCart(user, { dish_id: "D0001" });
+  const placed = await placeOrder(user, (await previewOrder(user)).confirmation_id);
+  assert.ok(placed.status === "PLACED");
+  const cancelled = await cancelOrder(user, placed.order.order_id);
+
+  const stream = await open({ authorization: `Bearer ${await createToken(user.id, "mcp")}` });
+  assert.equal(stream.headers.get("content-type"), "text/event-stream");
+  assert.equal(await stream.text(), `data: ${JSON.stringify(cancelled)}\n\n`); // text() waits for the end of the stream
 });
 
 test("an assistant's token can shop but can't change the profile", async () => {

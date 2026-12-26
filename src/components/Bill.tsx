@@ -16,6 +16,7 @@ interface Props {
   restaurant: string;
   items: Item[];
   total: number;
+  /** A new stamp comes down on the paper with a little animation. */
   stamp?: string;
   /** Only the live cart has + and − buttons. */
   onChange?: (dishId: string, quantity: number) => void;
@@ -59,7 +60,11 @@ export function Bill({ restaurant, items, total, stamp, onChange, disabled, chil
           Total <span>{rupees(total)}</span>
         </p>
         {children}
-        {stamp && <span className={styles.stamp}>{stamp}</span>}
+        {stamp && (
+          <span key={stamp} className={styles.stamp}>
+            {stamp}
+          </span>
+        )}
       </section>
     </div>
   );

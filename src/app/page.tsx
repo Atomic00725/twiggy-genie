@@ -7,6 +7,7 @@ import { userFromToken } from "@/lib/auth";
 import { viewCart } from "@/lib/cart";
 import { loadSteps, toEvents } from "@/lib/chat";
 import { COOKIE } from "@/lib/http";
+import { listOrders } from "@/lib/orders";
 import styles from "./page.module.css";
 
 /** The only page: a welcome with a sign-up form for visitors, and the chat for people who are logged in. */
@@ -15,8 +16,8 @@ export default async function HomePage() {
   const user = token ? await userFromToken(token, "session") : undefined;
 
   if (user) {
-    const [steps, cart] = await Promise.all([loadSteps(user), viewCart(user)]);
-    return <Chat user={user} savedEvents={toEvents(steps)} savedCart={cart} />;
+    const [steps, cart, orders] = await Promise.all([loadSteps(user), viewCart(user), listOrders(user)]);
+    return <Chat user={user} savedEvents={toEvents(steps)} savedCart={cart} savedOrders={orders} />;
   }
   return (
     <main className={styles.page}>

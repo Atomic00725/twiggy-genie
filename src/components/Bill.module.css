@@ -17,14 +17,14 @@
 .bill ul {
   border-block: 1.5px dashed var(--line);
 }
-.bill li {
+.bill ul li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 4.2em;
   align-items: center;
   gap: 10px;
   padding: 11px 0;
 }
-.bill li + li {
+.bill ul li + li {
   border-top: 1px solid var(--leaf-pale);
 }
 
@@ -111,10 +111,10 @@
 
 /* Fingers need bigger buttons, so the dish name gets a line of its own. */
 @media (pointer: coarse) {
-  .bill li:has(.stepper) {
+  .bill ul li:has(.stepper) {
     grid-template-columns: 1fr auto;
   }
-  .bill li:has(.stepper) .name {
+  .bill ul li:has(.stepper) .name {
     grid-column: 1 / -1;
   }
   .stepper {

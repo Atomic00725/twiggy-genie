@@ -1,0 +1,47 @@
+/* The same stem with leaves as Genie's tool calls. A leaf turns green when the order has passed that stage. */
+.stages {
+  margin: 2px 0 2px 6px;
+  border-left: 2px solid #b9d6bd;
+  font-size: 1rem;
+}
+.stages li {
+  position: relative;
+  padding: 2px 0 2px 20px;
+}
+.stages li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 0 70% 0 70%;
+  background: var(--leaf);
+}
+.stages li[data-state="now"] {
+  font-weight: 700;
+}
+.stages li[data-state="now"]::before {
+  background: var(--turmeric);
+  animation: grow 0.7s ease-in-out infinite alternate;
+}
+.stages li[data-state="later"] {
+  color: var(--muted);
+}
+.stages li[data-state="later"]::before {
+  border: 2px solid #b9d6bd;
+  background: #fff;
+}
+@keyframes grow {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1.25);
+  }
+}
+
+.note {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}

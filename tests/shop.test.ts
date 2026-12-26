@@ -5,6 +5,7 @@ import { updateProfile } from "../src/lib/auth";
 import { addToCart, viewCart } from "../src/lib/cart";
 import { dishNames, getMenu, searchInput, searchRestaurants, type SearchInput } from "../src/lib/catalog";
 import { db } from "../src/lib/db";
+import { followOrders } from "../src/lib/live";
 import { cancelOrder, listOrders, placeOrder, previewOrder, trackOrder } from "../src/lib/orders";
 import type { User } from "../src/lib/profile";
 import { newUser, useTestDatabase } from "./database";
@@ -319,6 +320,33 @@ describe("ordering", () => {
     await fails(cancelOrder(user, second), "TOO_LATE");
     await rewind(second, 500);
     assert.equal((await trackOrder(user, second)).status, "DELIVERED");
+  });
+
+  test("live tracking sends each change once, also a cancellation from somewhere else, and then ends", async () => {
+    const user = await shopper();
+    const place = async () => {
+      await addToCart(user, { dish_id: "D0001" }); // cooks in 10 minutes
+      const result = await placeOrder(user, (await previewOrder(user)).confirmation_id);
+      assert.ok(result.status === "PLACED");
+      return result.order.order_id;
+    };
+    const eaten = await place();
+    const unwanted = await place();
+
+    const changes = followOrders(user, 5);
+    const next = async () => {
+      const { value } = await changes.next();
+      return value && [value.order_id, value.status];
+    };
+    assert.deepEqual(await next(), [unwanted, "PLACED"]); // newest first
+    assert.deepEqual(await next(), [eaten, "PLACED"]);
+    await rewind(eaten, 5);
+    assert.deepEqual(await next(), [eaten, "PREPARING"]);
+    await cancelOrder(user, unwanted);
+    assert.deepEqual(await next(), [unwanted, "CANCELLED"]);
+    await rewind(eaten, 500);
+    assert.deepEqual(await next(), [eaten, "DELIVERED"]);
+    assert.equal(await next(), undefined); // nothing is on its way any more
   });
 
   test("nobody can see or cancel someone else's order", async () => {

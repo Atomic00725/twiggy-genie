@@ -89,12 +89,15 @@ export function describeStep({ name, input, result, error }: ToolStep): string {
   }
 }
 
-const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 const HAS_CARD = ["preview_order", "place_order", "track_order", "cancel_order"];
 
 /** The newest tool call in this turn that deserves a card: a preview, a second question, or an order. */
 export const cardOf = (turn?: Turn) => turn?.steps.findLast((step) => step.result && HAS_CARD.includes(step.name));
+
+/** The order inside a tool's answer, if there is one. place_order wraps it, track_order and cancel_order don't. */
+export const orderIn = (result?: Record<string, unknown>) => (result?.order_id ? result : result?.order) as Order | undefined;
 
 /** Is this card still waiting for a yes? Not after the order is placed, and not if the cart changed or has a problem. */
 export function waitsForYes(card: ToolStep | undefined, cart: Cart): boolean {

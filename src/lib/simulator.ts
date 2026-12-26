@@ -2,7 +2,7 @@ export const STAGES = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "D
 export type Stage = (typeof STAGES)[number];
 
 /** The simulated kitchen and rider run 10 times faster than real life: a 36-minute order arrives in 3.6 minutes. */
-const SPEED = Number(process.env.SIM_SPEED ?? 10);
+export const SPEED = 10;
 
 export interface Trip {
   placed_at: Date;
