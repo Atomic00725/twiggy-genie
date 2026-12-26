@@ -52,11 +52,22 @@ Language: write in ${language}.`;
 /** Answers one message. Everything that happens is sent as events: words, tool calls and cart changes. */
 export async function runGenie(user: User, message: string, send: (event: ChatEvent) => void): Promise<void> {
   const history = await loadSteps(user);
-  const seenBefore = JSON.stringify(history); // all that the user had on screen when they wrote this message
-  const messages = toEvents(history).flatMap((event) => (event.type === "user" ? [event.text] : []));
-  const system_instruction = await instructions(user, await viewCart(user), languageOf([...messages, message]));
-  const tokens = { input: 0, output: 0 };
+  const cart = await viewCart(user);
   let fresh: Step[] = [{ type: "user_input", content: [{ type: "text", text: message }] }];
+
+  const start = findStart(message, history);
+  if (start < history.length) {
+    // The answer to this message broke off. The page draws it anew, so it needs the steps that are already done.
+    toEvents(history.slice(start + 1)).forEach(send);
+    send({ type: "cart", cart });
+    fresh = [];
+  }
+  const before = history.slice(0, start); // all that the user had on screen when they wrote this message
+  const seenBefore = JSON.stringify(before);
+
+  const messages = toEvents(before).flatMap((event) => (event.type === "user" ? [event.text] : []));
+  const system_instruction = await instructions(user, cart, languageOf([...messages, message]));
+  const tokens = { input: 0, output: 0 };
 
   for (let round = 1; round <= MAX_ROUNDS; round++) {
     const question = { system_instruction, input: [...history, ...fresh], tools: toolList };
@@ -82,6 +93,18 @@ export async function runGenie(user: User, message: string, send: (event: ChatEv
     send({ type: "cart", cart: await viewCart(user) });
   }
   throw new AppError("TOO_MANY_STEPS", "That took too many steps. Please try asking in a simpler way.");
+}
+
+/**
+ * Where this message starts in the saved chat. A new message starts at the end. But "Try again" sends the same
+ * message once more, after an answer that broke off. Then Genie goes on from there instead of starting over.
+ * Without this, "add one more" could add two, and one "yes" could count twice.
+ */
+function findStart(message: string, history: Step[]): number {
+  const brokeOff = history.at(-1)?.type === "function_result"; // a finished answer ends with words
+  const last = history.findLastIndex((step) => step.type === "user_input");
+  const [asked] = toEvents(history.slice(last, last + 1));
+  return brokeOff && asked.type === "user" && asked.text === message ? last : history.length;
 }
 
 type Call = Extract<Step, { type: "function_call" }>;

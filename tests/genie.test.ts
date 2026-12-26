@@ -97,6 +97,30 @@ test("above ₹2,000 the user has to say yes twice", async () => {
   assert.equal((await listOrders(user))[0].total, 2058);
 });
 
+test("'Try again' goes on where Genie broke off, and does nothing twice", async () => {
+  const user = await newUser();
+  gemini.script = [[call("add_to_cart", { dish_id: "D0001" })], 503, 503, 503]; // the dish is added, then every model fails
+  assert.match((await chat(user, "add one D0001")).error!, /busy/);
+
+  gemini.script = [[say("It's in your cart.")]];
+  const again = await chat(user, "add one D0001");
+  assert.deepEqual([again.tools, again.text], [["add_to_cart"], "It's in your cart."]); // the page shows the whole answer
+  assert.deepEqual(again.events.flatMap((e) => (e.type === "cart" ? [e.cart.total] : [])), [343]);
+  const messages = gemini.requests.at(-1)!.input.filter((step) => step.type === "user_input");
+  assert.equal(messages.length, 1); // the AI doesn't see "add one" twice, so it won't add another
+});
+
+test("'Try again' is not a second yes", async () => {
+  const user = await newUser();
+  await chatWithPreview(user, 6); // above ₹2,000
+  gemini.script = [orderNow, 503, 503, 503]; // the shop wants a second yes, but Genie breaks off before it can ask
+  await chat(user, "yes");
+  gemini.script = [orderNow, [say("That is ₹2,058. Are you sure?")]];
+  const again = await chat(user, "yes");
+  assert.equal((await listOrders(user)).length, 0);
+  assert.match(again.failed[0], /^ASK_FIRST/);
+});
+
 test("the AI can't add a dish that the user is allergic to, and hears why", async () => {
   const user = await newUser({ allergens: ["peanut"] });
   const [unsafe] = await db.query<{ id: string }>(
