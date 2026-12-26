@@ -20,7 +20,7 @@ Some messages to try:
 - `Something nice`: there is nothing to go on, so Genie asks one question first
 - `Kuch halka chahiye, jaldi`: Hinglish works too
 
-You can also speak. Press the microphone and say what you want: your words become a normal message, and Genie answers out loud. This needs Chrome, Edge or Safari.
+You can also speak. Press the microphone and say what you want. When you stop talking, your words are sent as a normal message, and Genie answers out loud. This needs Chrome, Edge or Safari.
 
 After you order, the bill in the chat follows the food by itself: accepted, cooking, on its way, delivered. The kitchen and the rider are simulated, 10 times faster than in real life, so a 20-minute order arrives in 2 minutes.
 
@@ -179,7 +179,7 @@ I built this with Claude Code.
 
 - **My part:** I chose Vercel, Neon and Gemini, approved the plan, and decide what gets built next.
 - **Claude's part:** it proposed the plan and wrote the code, the tests and this README.
-- **How the work was checked:** 82 automated tests, recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
+- **How the work was checked:** 84 automated tests, recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
 - **Mistakes that the checks caught, all fixed:**
   - A word like "constructor" typed as a city crashed the server.
   - The MCP library would have shown raw error text to the assistant.
@@ -188,3 +188,5 @@ I built this with Claude Code.
   - The profile window kept showing an allergy that was ticked but never saved.
   - After an answer that broke off, one "yes" could count twice and skip the second question for a large order.
   - An overloaded AI model could keep a customer waiting for minutes, because its "still here" messages looked like an answer.
+  - On the live link, Genie was "busy" in 4 of 5 chats while the backup model answered. Some questions got stuck, so Genie now asks again after 4 seconds.
+  - The microphone stopped at the first comma. "Something with paneer, not too spicy" lost its second half, and "yes, but make it two" could have become a "yes".

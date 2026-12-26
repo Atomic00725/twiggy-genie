@@ -7,6 +7,7 @@
 interface Recognition {
   lang: string;
   interimResults: boolean;
+  continuous: boolean;
   onresult: (event: { results: SpeechRecognitionResultList }) => void;
   onerror: (event: { error: string }) => void;
   onend: () => void;
@@ -29,6 +30,9 @@ const PROBLEMS: Record<string, string> = {
 };
 const CANT_LISTEN = "This browser can’t turn speech into text. Chrome, Edge and Safari can, or just type your message.";
 
+/** Who says nothing new for this long has finished. It must not be too short: "Yes … but make it two" is not a "yes". */
+const LONGEST_PAUSE = 1_500;
+
 /**
  * Listens to one message. `onWords` gets everything heard so far, again and again while the person speaks.
  * `onEnd` is called once, with a problem or an empty text. Returns a function that ends the listening early.
@@ -39,13 +43,22 @@ export function listen(onWords: (words: string) => void, onEnd: (problem: string
     onEnd(CANT_LISTEN);
     return () => {};
   }
+  let heard = "";
   let problem = PROBLEMS["no-speech"]; // until there are words
+  let pause: ReturnType<typeof setTimeout>;
   const recognition = new Recognizer();
   recognition.lang = navigator.language.startsWith("hi") ? "hi-IN" : "en-IN";
   recognition.interimResults = true;
+  // Without this, the browser stops listening at the first comma. Phones may repeat words in this mode, so they do without.
+  recognition.continuous = !matchMedia("(pointer: coarse)").matches;
   recognition.onresult = ({ results }) => {
+    const words = [...results].map((result) => result[0].transcript.trim()).join(" ");
+    if (words === heard) return;
+    heard = words;
     problem = "";
-    onWords([...results].map((result) => result[0].transcript).join(""));
+    onWords(words);
+    clearTimeout(pause);
+    pause = setTimeout(() => recognition.stop(), LONGEST_PAUSE);
   };
   recognition.onerror = ({ error }) => (problem = PROBLEMS[error] ?? CANT_LISTEN);
   recognition.onend = () => onEnd(problem);
