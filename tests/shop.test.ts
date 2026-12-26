@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { setupDatabase } from "../db/setup";
 import { updateProfile } from "../src/lib/auth";
 import { addToCart, viewCart } from "../src/lib/cart";
-import { getMenu, searchRestaurants, type SearchInput } from "../src/lib/catalog";
+import { dishNames, getMenu, searchRestaurants, type SearchInput } from "../src/lib/catalog";
 import { db } from "../src/lib/db";
 import { cancelOrder, listOrders, placeOrder, previewOrder, trackOrder } from "../src/lib/orders";
 import type { User } from "../src/lib/profile";
@@ -66,7 +66,17 @@ describe("catalogue", () => {
 
     const sushi = await find(await newUser({ city: "Pune" }), { query: "sushi" });
     assert.equal(sushi.dishes.length, 0);
-    assert.ok(sushi.cuisines_available.includes("Desserts"));
+    assert.match(sushi.note!, /Nothing in Pune matches "sushi".*available_here/);
+    assert.ok(sushi.available_here["Desserts"].includes("Gulab Jamun")); // something real to suggest instead
+  });
+
+  test("the list of dish names is short, real, and safe for this user", async () => {
+    const delhi = await dishNames(await newUser({ city: "Delhi", diet: "veg", allergens: ["soy"] }));
+    assert.equal(delhi["South Indian"], undefined); // nobody in Delhi cooks it
+    assert.equal(delhi["Chinese"], undefined); // every Chinese dish has soy
+    assert.ok(delhi["North Indian"].includes("Dal Makhani") && !delhi["North Indian"].includes("Butter Chicken"));
+    const all = Object.values(delhi).flat();
+    assert.equal(new Set(all).size, all.length); // "Dal Makhani (Large)" is not a second dish
   });
 
   test("a restaurant's name can't pass as a dish", async () => {

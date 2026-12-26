@@ -141,8 +141,9 @@ export async function searchRestaurants(user: User, input: SearchInput) {
 
   // 5. Be honest when the result is not what was asked for.
   let note: string | null = null;
-  if (nothingMatches) note = `Nothing in ${user.city} matches "${filters.query}" with these filters.`;
-  else if (restaurants.length === 0) note = "No dish fits these filters and is also open and safe for this user.";
+  const instead = "The names in available_here are what this user can have.";
+  if (nothingMatches) note = `Nothing in ${user.city} matches "${filters.query}" with these filters. ${instead}`;
+  else if (restaurants.length === 0) note = `No dish fits these filters and is also open and safe for this user. ${instead}`;
   else if (best < wanted.length) {
     note = `Nothing in ${user.city} fully matches "${filters.query}". These are only the closest results, so tell the user.`;
   } else if (exact.length === 0) {
@@ -158,17 +159,27 @@ export async function searchRestaurants(user: User, input: SearchInput) {
       examples: blocked.slice(0, 3).map((dish) => `${dish.name}: ${whyBlocked(dish, avoid)}`),
     },
     closed_now: [...new Set(matches.filter((dish) => !dish.is_open).map((dish) => dish.restaurant_name))],
-    // Only when the list is empty: what this city does have, so the agent can suggest something real.
-    cuisines_available: restaurants.length === 0 ? await cuisinesIn(user.city) : [],
+    // Only when the list is empty: what there is instead, so the agent can suggest something real.
+    available_here: restaurants.length === 0 ? await dishNames(user) : {},
   };
 }
 
-async function cuisinesIn(city: string): Promise<string[]> {
-  const rows = await db.query<{ cuisine: string }>(
-    "SELECT DISTINCT cuisine FROM restaurants WHERE city = $1 AND is_open ORDER BY cuisine",
-    [city],
+/**
+ * The names of all dishes this user can have in their city, by cuisine. It is a short list of about 30 names.
+ * Genie knows it before it speaks, like a waiter who knows the menu. So it can't suggest pizza where nobody bakes one.
+ */
+export async function dishNames(user: User): Promise<Record<string, string[]>> {
+  const rows = await db.query<DishFacts & { cuisine: string; name: string }>(
+    `SELECT DISTINCT r.cuisine, split_part(d.name, ' (', 1) AS name, d.veg_type, d.jain_friendly, d.allergens
+     FROM dishes d JOIN restaurants r ON r.id = d.restaurant_id
+     WHERE r.city = $1 AND r.is_open ORDER BY r.cuisine, name`, // "Masala Dosa (Large)" counts as "Masala Dosa"
+    [user.city],
   );
-  return rows.map((row) => row.cuisine);
+  const names: Record<string, string[]> = {};
+  for (const dish of rows) {
+    if (whyBlocked(dish, user) === null) (names[dish.cuisine] ??= []).push(dish.name);
+  }
+  return names;
 }
 
 // ---------- Menu ----------

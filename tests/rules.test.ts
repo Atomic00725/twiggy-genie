@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { distanceKm, findCity, travelMinutes } from "../src/lib/geo";
+import { languageOf } from "../src/lib/language";
 import { normaliseAllergens } from "../src/lib/profile";
 import { reasonsToAskAgain, uncheckedAllergens, whyBlocked, type DishFacts, saysYes } from "../src/lib/rules";
 import { simulate } from "../src/lib/simulator";
@@ -39,6 +40,15 @@ test("a second yes is needed above ₹2,000 or above the user's budget, not at t
   assert.equal(reasonsToAskAgain(500, { budget: 500 }).length, 0);
   assert.equal(reasonsToAskAgain(501, { budget: 500 }).length, 1);
   assert.equal(reasonsToAskAgain(2500, { budget: 500 }).length, 2);
+});
+
+test("the reply's language follows what the user typed, not a button or the chat before", () => {
+  assert.equal(languageOf(["chinese food, I am allergic to soy"]), "English");
+  assert.match(languageOf(["kuch halka chahiye, under ₹300"]), /^Hinglish/);
+  assert.equal(languageOf(["kuch meetha khana hai", "actually, something spicy under ₹300 🙂"]), "English");
+  assert.match(languageOf(["kuch meetha khana hai", "Yes, order it"]), /^Hinglish/); // the button
+  assert.match(languageOf(["something spicy", "haan kar do"]), /^Hinglish/);
+  assert.match(languageOf(["मुझे कुछ मीठा चाहिए"]), /latest message/);
 });
 
 test("cities accept old names, and travel time grows with distance", () => {

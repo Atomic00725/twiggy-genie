@@ -109,6 +109,15 @@ test("the AI can't add a dish that the user is allergic to, and hears why", asyn
   assert.match(JSON.stringify(gemini.requests[1].input), /NOT_SAFE/); // the reason went back to the model
 });
 
+test("Genie knows what this person can have before it says a word", async () => {
+  gemini.script = [[say("Spicy or sweet?")]];
+  await chat(await newUser({ city: "Delhi", diet: "veg" }), "something nice");
+  const { system_instruction } = gemini.requests[0];
+  assert.match(system_instruction, /Language: write in English\.$/);
+  assert.match(system_instruction, /Food they can have in Delhi: .*Dal Makhani/);
+  assert.doesNotMatch(system_instruction, /Butter Chicken|Dosa/); // not vegetarian, and not cooked in Delhi
+});
+
 test("planted instructions in restaurant data never reach the AI", async () => {
   const user = await newUser();
   gemini.script = [[call("get_menu", { restaurant_id: "R007" })], [call("search_restaurants", { limit: 10 })], [say("Here you go.")]];

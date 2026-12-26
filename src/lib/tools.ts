@@ -1,7 +1,7 @@
 /**
  * The 8 things an AI assistant can do in Twiggy.
  *
- * The MCP server offers exactly this list, and Genie will use it too, so every assistant follows the same rules.
+ * The MCP server offers exactly this list and Genie uses it too, so every assistant follows the same rules.
  * The tools hold no shop logic: they check the input, call the shop code, and check the output.
  */
 import { z } from "zod";
@@ -111,7 +111,9 @@ export const tools: Tool[] = [
       note: z.string().nullable(),
       hidden_for_safety: z.object({ count: z.number(), examples: z.array(z.string()) }),
       closed_now: z.array(z.string()).describe("Restaurants that match but are closed"),
-      cuisines_available: z.array(z.string()).describe("Filled only when nothing was found"),
+      available_here: z
+        .record(z.string(), z.array(z.string()))
+        .describe("Filled only when nothing was found: the dishes this user can have in their city, by cuisine"),
     }),
     run: searchRestaurants,
   }),
