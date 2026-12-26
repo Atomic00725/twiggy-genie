@@ -1,0 +1,10 @@
+# Secrets: never commit these. Only the empty example file is allowed in.
+.env
+.env.*
+!.env.example
+
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
