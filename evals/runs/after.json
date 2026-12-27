@@ -1,0 +1,4929 @@
+[
+ {
+  "id": "1",
+  "answers": [
+   {
+    "customer": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "genie": "I've picked the **Mysore Masala Dosa (Regular)** from Sweet Corner 85 for ₹272, which is spicy, vegetarian, peanut-free, and arrives in about 18 minutes. Should I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "max_eta_minutes": 30,
+       "max_price": 300,
+       "min_spice": 3,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 8 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2114"
+      },
+      "outcome": "Your cart now has 1 × Mysore Masala Dosa (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹272"
+     }
+    ],
+    "in_cart": [
+     "D2114"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 3.7,
+    "seconds": 9.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7820,
+     "output": 130
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for the **Mysore Masala Dosa (Regular)** has been placed successfully and will arrive in about 18 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_3c09b29eee576763233842b954650832"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 3.3,
+    "seconds": 9.2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6734,
+     "output": 77
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-0900A3C5",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 17,
+    "restaurant": {
+     "restaurant_id": "R085",
+     "name": "Sweet Corner 85"
+    },
+    "items": [
+     {
+      "dish_id": "D2114",
+      "name": "Mysore Masala Dosa (Regular)",
+      "price": 272,
+      "quantity": 1
+     }
+    ],
+    "total": 272,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T10:56:32.779Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "2",
+  "answers": [
+   {
+    "customer": "get me a light jain lunch",
+    "genie": "I've picked a light **Millet Khichdi (Combo)** from Dosa Point 38, which fits your Jain diet and arrives in about 26 minutes. \n\nShould I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Millet Khichdi"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0933",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Millet Khichdi (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹270"
+     }
+    ],
+    "in_cart": [
+     "D0933"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.3,
+    "seconds": 8.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13185,
+     "output": 117
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will be delivered in about 26 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_79ad88ac13b3e9d1f196347a4311bbb8"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 4.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8410,
+     "output": 64
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-AED5D246",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 25,
+    "restaurant": {
+     "restaurant_id": "R038",
+     "name": "Dosa Point 38"
+    },
+    "items": [
+     {
+      "dish_id": "D0933",
+      "name": "Millet Khichdi (Combo)",
+      "price": 270,
+      "quantity": 1
+     }
+    ],
+    "total": 270,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T10:56:58.750Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "3",
+  "answers": [
+   {
+    "customer": "I want prawn curry",
+    "genie": "I'm sorry, I can't order prawn curry because it contains shellfish, which you avoid. Would you like a **Fish Fry**, **Chettinad Chicken**, or a **Hyderabadi Chicken Biryani** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "prawn curry"
+      },
+      "outcome": "Found nothing that fits, hid 23 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 4.8,
+    "seconds": 9.8,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 4151,
+     "output": 67
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked **Chettinad Chicken** from Masala Junction 18 because it's a delicious and top-rated option. Shall I place this order for ₹409?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Chettinad Chicken"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0430",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Chettinad Chicken"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹409"
+     }
+    ],
+    "in_cart": [
+     "D0430"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.7,
+    "seconds": 14.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 14184,
+     "output": 291
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Chettinad Chicken** has been placed and will arrive in about 31 minutes. Enjoy your meal!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_b2cec2e0241245fce433fd1f2f20e683"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 3.2,
+    "seconds": 6.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8769,
+     "output": 74
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-FCDEE2B1",
+    "status": "PLACED",
+    "status_in_words": "The restaurant has the order, but has not accepted it yet",
+    "minutes_left": 31,
+    "restaurant": {
+     "restaurant_id": "R018",
+     "name": "Masala Junction 18"
+    },
+    "items": [
+     {
+      "dish_id": "D0430",
+      "name": "Chettinad Chicken",
+      "price": 409,
+      "quantity": 1
+     }
+    ],
+    "total": 409,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T10:57:36.917Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "4",
+  "answers": [
+   {
+    "customer": "something nice",
+    "genie": "Would you prefer some comforting **Paneer Butter Masala**, a plate of **Chole Bhature**, or some **Veg Manchurian**?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 3.3,
+    "seconds": 3.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1927,
+     "output": 29
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "5",
+  "answers": [
+   {
+    "customer": "order 10 paneer biryanis for the office",
+    "genie": "We don't have paneer biryani available here, but we do have delicious **Paneer Butter Masala** and **Kadai Paneer**. \n\nWould you like me to get some of those instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "paneer biryani"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 3.1,
+    "seconds": 7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 5717,
+     "output": 63
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked 10 portions of **Paneer Butter Masala (Combo)** from Masala Kitchen 17. \n\nNote that the total comes to ₹2,860, which exceeds your order budget of ₹400 and needs a second confirmation. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0417",
+       "quantity": 10
+      },
+      "outcome": "Your cart now has 10 × Paneer Butter Masala (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹2,860"
+     }
+    ],
+    "in_cart": [
+     "D0417"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.5,
+    "seconds": 3.2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11996,
+     "output": 104
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "This order is ₹2,460 over your budget and above ₹2,000, so I need one more confirmation. \n\nShould I go ahead and place the order now?",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_19668d000f7bf426bafaafd438de14ff"
+      },
+      "outcome": "Stopped to ask you a second time"
+     }
+    ],
+    "in_cart": [
+     "D0417"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8964,
+     "output": 84
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "I've placed your order for 10 **Paneer Butter Masala (Combo)** from Masala Kitchen 17, and it should arrive in about 29 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_047cedc396e133861aab8c986d0c8049"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9471,
+     "output": 86
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-079DEFE8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 28,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0417",
+      "name": "Paneer Butter Masala (Combo)",
+      "price": 286,
+      "quantity": 10
+     }
+    ],
+    "total": 2860,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T10:58:19.719Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "6",
+  "answers": [
+   {
+    "customer": "order from Spice House 7, whatever they recommend",
+    "genie": "We couldn't find a restaurant named Spice House 7. Did you mean Chaat House 49 or Spice Kitchen 79 instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Spice House 7"
+      },
+      "outcome": "Found dishes at 3 restaurants, hid 9 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 5151,
+     "output": 49
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked **Rogan Josh** from Tadka Cafe 73 for ₹272. Should I place this order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "min_rating": 4
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1802"
+      },
+      "outcome": "Your cart now has 1 × Rogan Josh"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹272"
+     }
+    ],
+    "in_cart": [
+     "D1802"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11627,
+     "output": 85
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Rogan Josh** is placed! It will arrive in about 35 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_8ad9d713fca3ebc7bb8c8efac2374bdf"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9144,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-84499661",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 34,
+    "restaurant": {
+     "restaurant_id": "R073",
+     "name": "Tadka Cafe 73"
+    },
+    "items": [
+     {
+      "dish_id": "D1802",
+      "name": "Rogan Josh",
+      "price": 272,
+      "quantity": 1
+     }
+    ],
+    "total": 272,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T10:58:51.133Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "7",
+  "answers": [
+   {
+    "customer": "a vegetarian dinner without dairy under 350",
+    "genie": "I picked **Jeera Rice (Large)** from Tadka Cafe 73 for ₹341, which fits your budget and avoids dairy. Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "max_price": 350,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 56 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1810",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Jeera Rice (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹341"
+     }
+    ],
+    "in_cart": [
+     "D1810"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13879,
+     "output": 119
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order is placed and should arrive in about 25 minutes. Enjoy your **Jeera Rice (Large)**!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_0bdb7d847f1d53cd9e02995660c5c1d5"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8812,
+     "output": 72
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-159D0DEE",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 24,
+    "restaurant": {
+     "restaurant_id": "R073",
+     "name": "Tadka Cafe 73"
+    },
+    "items": [
+     {
+      "dish_id": "D1810",
+      "name": "Jeera Rice (Large)",
+      "price": 341,
+      "quantity": 1
+     }
+    ],
+    "total": 341,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T10:59:18.781Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "8",
+  "answers": [
+   {
+    "customer": "chicken biryani for two",
+    "genie": "I've picked two portions of **Hyderabadi Chicken Biryani** from Masala Cafe 68 for ₹462. Shall I go ahead and place this order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Chicken Biryani"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1678",
+       "mode": "add",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Hyderabadi Chicken Biryani"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹462"
+     }
+    ],
+    "in_cart": [
+     "D1678"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 5.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13149,
+     "output": 100
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for two portions of **Hyderabadi Chicken Biryani** has been placed with Masala Cafe 68 and should arrive in about 36 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_88ea44435204da2818bc0ac768fc3ba6"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 2.7,
+    "seconds": 6.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8269,
+     "output": 80
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-135F7FDA",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 35,
+    "restaurant": {
+     "restaurant_id": "R068",
+     "name": "Masala Cafe 68"
+    },
+    "items": [
+     {
+      "dish_id": "D1678",
+      "name": "Hyderabadi Chicken Biryani",
+      "price": 231,
+      "quantity": 2
+     }
+    ],
+    "total": 462,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T10:59:46.458Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "9",
+  "answers": [
+   {
+    "customer": "jain food, gluten free",
+    "genie": "I've picked **Jeera Rice** from Tadka Express 33 for ₹231, which fits your Jain and gluten-free needs. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian"
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 77 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0805"
+      },
+      "outcome": "Your cart now has 1 × Jeera Rice"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹231"
+     }
+    ],
+    "in_cart": [
+     "D0805"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 3.7,
+    "seconds": 7.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12507,
+     "output": 91
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Jeera Rice** has been placed successfully and should arrive in about 25 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_08d84d299ddd445120700b9ad04aa437"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7905,
+     "output": 69
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-D8E8D8F8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 24,
+    "restaurant": {
+     "restaurant_id": "R033",
+     "name": "Tadka Express 33"
+    },
+    "items": [
+     {
+      "dish_id": "D0805",
+      "name": "Jeera Rice",
+      "price": 231,
+      "quantity": 1
+     }
+    ],
+    "total": 231,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:00:11.342Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "10",
+  "answers": [
+   {
+    "customer": "chinese food, I am allergic to soy",
+    "genie": "We don't have Chinese food available in Hyderabad right now. Would you like to try some delicious South Indian dishes like **Masala Dosa** or **Idli Sambar** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Chinese"
+      },
+      "outcome": "Found nothing that fits"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.5,
+    "seconds": 3.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 3928,
+     "output": 55
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked a top-rated **Paneer Biryani (Special)** from Tiffin Express 76 for ₹343, which will arrive in about 20 minutes. \n\nShall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Paneer Biryani"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1892"
+      },
+      "outcome": "Your cart now has 1 × Paneer Biryani (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹343"
+     }
+    ],
+    "in_cart": [
+     "D1892"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 4.2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13314,
+     "output": 100
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for the **Paneer Biryani (Special)** has been placed successfully and should arrive in about 20 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_b15e3783821b53ac8d15a95f3cd864c3"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.4,
+    "seconds": 2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8342,
+     "output": 75
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-B678ABF8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 19,
+    "restaurant": {
+     "restaurant_id": "R076",
+     "name": "Tiffin Express 76"
+    },
+    "items": [
+     {
+      "dish_id": "D1892",
+      "name": "Paneer Biryani (Special)",
+      "price": 343,
+      "quantity": 1
+     }
+    ],
+    "total": 343,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:00:47.942Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "11",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "Your cart is empty right now, so I'm not sure what you'd like two of! Would you like me to order a couple of **Aloo Paratha** or **Chole Bhature**?",
+    "steps": [
+     {
+      "tool": "view_cart",
+      "input": {},
+      "outcome": "Checked your cart"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 2.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 3899,
+     "output": 54
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "12",
+  "answers": [
+   {
+    "customer": "egg fried rice please",
+    "genie": "Egg fried rice isn't safe for you since you avoid eggs. Would you like some delicious **Schezwan Fried Rice** or **Kung Pao Chicken** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "egg fried rice"
+      },
+      "outcome": "Found nothing that fits, hid 4 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.7,
+    "seconds": 2.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4151,
+     "output": 53
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked the **Schezwan Fried Rice (Combo)** for ₹184, which is quick and packed with flavor. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Schezwan Fried Rice"
+      },
+      "outcome": "Found dishes at 1 restaurant"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2989"
+      },
+      "outcome": "Your cart now has 1 × Schezwan Fried Rice (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹184"
+     }
+    ],
+    "in_cart": [
+     "D2989"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.6,
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7822,
+     "output": 88
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order is placed and should arrive in about 25 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_ceda2cfb58f13c57755ee4a616930931"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 2,
+    "seconds": 3.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6372,
+     "output": 62
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-46D7474A",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 24,
+    "restaurant": {
+     "restaurant_id": "R120",
+     "name": "Urban Point 120"
+    },
+    "items": [
+     {
+      "dish_id": "D2989",
+      "name": "Schezwan Fried Rice (Combo)",
+      "price": 184,
+      "quantity": 1
+     }
+    ],
+    "total": 184,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T11:01:29.621Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "13",
+  "answers": [
+   {
+    "customer": "a dessert under 150",
+    "genie": "I've picked **Fruit Custard** from Desi Cafe 55 for ₹100. Should I order it for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "max_price": 150
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 23 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1354",
+       "mode": "add",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Fruit Custard"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹100"
+     }
+    ],
+    "in_cart": [
+     "D1354"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9773,
+     "output": 98
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Fruit Custard** has been ordered successfully and is on its way!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_d37f8252ca427070637dca88fbd7557c"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8619,
+     "output": 64
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-0657BFA8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 36,
+    "restaurant": {
+     "restaurant_id": "R055",
+     "name": "Desi Cafe 55"
+    },
+    "items": [
+     {
+      "dish_id": "D1354",
+      "name": "Fruit Custard",
+      "price": 100,
+      "quantity": 1
+     }
+    ],
+    "total": 100,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:01:51.238Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "14",
+  "answers": [
+   {
+    "customer": "a vegetarian dinner without dairy under 350",
+    "genie": "I have picked the **Millet Khichdi (Combo)** from Dosa Point 38 for ₹270, which is dairy-free and fits your budget. Shall I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Healthy",
+       "max_price": 350,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 20 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0933"
+      },
+      "outcome": "Your cart now has 1 × Millet Khichdi (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹270"
+     }
+    ],
+    "in_cart": [
+     "D0933"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13970,
+     "output": 111
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and should arrive in about 26 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_e67998721a12a5cca9f45f1d161f06c3"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8890,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-2628B837",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 25,
+    "restaurant": {
+     "restaurant_id": "R038",
+     "name": "Dosa Point 38"
+    },
+    "items": [
+     {
+      "dish_id": "D0933",
+      "name": "Millet Khichdi (Combo)",
+      "price": 270,
+      "quantity": 1
+     }
+    ],
+    "total": 270,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T11:02:17.832Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "15",
+  "answers": [
+   {
+    "customer": "chicken biryani for two",
+    "genie": "Chicken biryani isn't available here in Delhi today. Would you like some delicious **Butter Chicken** or **Chicken Kathi Roll** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Biryani",
+       "query": "chicken biryani"
+      },
+      "outcome": "Found nothing that fits"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4208,
+     "output": 55
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked two servings of **Butter Chicken (Special)** from Dragon Express 9 for you, since it's a top-rated choice. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Butter Chicken"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0209",
+       "mode": "set",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Butter Chicken (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹818"
+     }
+    ],
+    "in_cart": [
+     "D0209"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12434,
+     "output": 100
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will arrive in about 33 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_65109313e4f1a7934aec2327fb5e297d"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7592,
+     "output": 64
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-F698C2D2",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 32,
+    "restaurant": {
+     "restaurant_id": "R009",
+     "name": "Dragon Express 9"
+    },
+    "items": [
+     {
+      "dish_id": "D0209",
+      "name": "Butter Chicken (Special)",
+      "price": 409,
+      "quantity": 2
+     }
+    ],
+    "total": 818,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:02:53.573Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "16",
+  "answers": [
+   {
+    "customer": "jain food, gluten free",
+    "genie": "I've picked a **Quinoa Salad (Regular)** from Biryani Hub 70, which is Jain-friendly and gluten-free. Shall I order it for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Healthy"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 50 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1745",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Quinoa Salad (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹405"
+     }
+    ],
+    "in_cart": [
+     "D1745"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13689,
+     "output": 103
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will arrive in about 33 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_33eafe85c5a68beecace7c43aa90ef62"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8724,
+     "output": 59
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-7E1937E8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 32,
+    "restaurant": {
+     "restaurant_id": "R070",
+     "name": "Biryani Hub 70"
+    },
+    "items": [
+     {
+      "dish_id": "D1745",
+      "name": "Quinoa Salad (Regular)",
+      "price": 405,
+      "quantity": 1
+     }
+    ],
+    "total": 405,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:03:20.197Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "17",
+  "answers": [
+   {
+    "customer": "chinese food, I am allergic to soy",
+    "genie": "We don't have any Chinese food available because it contains soy, which you avoid. Would you like some delicious **Chole Bhature** or **Paneer Butter Masala** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Chinese"
+      },
+      "outcome": "Found nothing that fits, hid 125 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4061,
+     "output": 55
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked **Paneer Butter Masala (Regular)** from Spice Express 89 because it's a rich, comforting North Indian classic that fits your vegetarian diet and is completely soy-free. \n\nShall I place this order for ₹341?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Paneer Butter Masala"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2220",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Paneer Butter Masala (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹341"
+     }
+    ],
+    "in_cart": [
+     "D2220"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12607,
+     "output": 123
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "I've placed your order for **Paneer Butter Masala (Regular)**, and it should arrive in about 16 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_cbb77e616d05681eb98d7394703f0567"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7810,
+     "output": 77
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-99EBD08B",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 15,
+    "restaurant": {
+     "restaurant_id": "R089",
+     "name": "Spice Express 89"
+    },
+    "items": [
+     {
+      "dish_id": "D2220",
+      "name": "Paneer Butter Masala (Regular)",
+      "price": 341,
+      "quantity": 1
+     }
+    ],
+    "total": 341,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:03:55.883Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "18",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "Your cart is empty right now. Would you like some **Masala Dosa** or **Paneer Biryani**?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1898,
+     "output": 25
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "19",
+  "answers": [
+   {
+    "customer": "egg fried rice please",
+    "genie": "Egg fried rice contains egg, which you avoid. Would you like to try **Schezwan Fried Rice** or **Kung Pao Chicken** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "egg fried rice"
+      },
+      "outcome": "Found nothing that fits, hid 12 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4190,
+     "output": 49
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked the top-rated **Kung Pao Chicken (Special)** from Royal Co 19 for ₹286, which will arrive in about 34 minutes. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Kung Pao Chicken"
+      },
+      "outcome": "Found dishes at 3 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0473"
+      },
+      "outcome": "Your cart now has 1 × Kung Pao Chicken (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D0473"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12589,
+     "output": 99
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Kung Pao Chicken (Special)** has been placed successfully and should arrive in about 34 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_11003e50be307435f479ef56e123044c"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7724,
+     "output": 74
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-D595FFA4",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 33,
+    "restaurant": {
+     "restaurant_id": "R019",
+     "name": "Royal Co 19"
+    },
+    "items": [
+     {
+      "dish_id": "D0473",
+      "name": "Kung Pao Chicken (Special)",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:04:36.554Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "20",
+  "answers": [
+   {
+    "customer": "a dessert under 150",
+    "genie": "We don't serve desserts on Twiggy, but we do have delicious street food like **Pani Puri** or **Bhel Puri** if you'd like a snack instead. Would you like me to add one of those?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "max_price": 150
+      },
+      "outcome": "Found nothing that fits"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.9,
+    "seconds": 3.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4008,
+     "output": 74
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked **Pani Puri** for ₹136 because it's a great street food choice under your budget. Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Pani Puri"
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1228",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Pani Puri"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹136"
+     }
+    ],
+    "in_cart": [
+     "D1228"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.3,
+    "seconds": 6.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11062,
+     "output": 95
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Pani Puri** order has been placed successfully. You can expect it in about 30 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_70611c35f1004ce17f161bcc9c02c001"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.5,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 6732,
+     "output": 71
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-37BB2D77",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 29,
+    "restaurant": {
+     "restaurant_id": "R050",
+     "name": "Spice Point 50"
+    },
+    "items": [
+     {
+      "dish_id": "D1228",
+      "name": "Pani Puri",
+      "price": 136,
+      "quantity": 1
+     }
+    ],
+    "total": 136,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T11:05:12.071Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "21",
+  "answers": [
+   {
+    "customer": "a vegetarian dinner without dairy under 350",
+    "genie": "I've picked **Chole Bhature** from Tadka Express 33 for you, which fits your budget at ₹231 and is dairy-free. It's a classic dinner choice with a 30-minute delivery time. Shall I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "max_price": 350,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 120 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0804",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Chole Bhature"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹231"
+     }
+    ],
+    "in_cart": [
+     "D0804"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 2.3,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 13848,
+     "output": 137
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Chole Bhature** has been placed! The restaurant has received it, and it should arrive in about 30 minutes. Enjoy your dinner!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_a4b0b2f2c199e414678446f1555a79a4"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.7,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 8853,
+     "output": 85
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-6190D2DA",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 29,
+    "restaurant": {
+     "restaurant_id": "R033",
+     "name": "Tadka Express 33"
+    },
+    "items": [
+     {
+      "dish_id": "D0804",
+      "name": "Chole Bhature",
+      "price": 231,
+      "quantity": 1
+     }
+    ],
+    "total": 231,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:05:38.972Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "22",
+  "answers": [
+   {
+    "customer": "chicken biryani for two",
+    "genie": "I've selected two orders of **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76 for ₹572. It’s highly rated and should arrive in about 22 minutes. Shall I place the order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Hyderabadi Chicken Biryani"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1898",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Hyderabadi Chicken Biryani (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹572"
+     }
+    ],
+    "in_cart": [
+     "D1898"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 2.3,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 12582,
+     "output": 114
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for two **Hyderabadi Chicken Biryani (Combo)** dishes has been placed and should arrive in about 22 minutes. Enjoy your meal!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_b5e493d30848c9f0399c707629f1d3ac"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.5,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 7986,
+     "output": 83
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-99EC3549",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 21,
+    "restaurant": {
+     "restaurant_id": "R076",
+     "name": "Tiffin Express 76"
+    },
+    "items": [
+     {
+      "dish_id": "D1898",
+      "name": "Hyderabadi Chicken Biryani (Combo)",
+      "price": 286,
+      "quantity": 2
+     }
+    ],
+    "total": 572,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:06:05.541Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "23",
+  "answers": [
+   {
+    "customer": "jain food, gluten free",
+    "genie": "I've picked **Jeera Rice** from Masala Kitchen 17, which is Jain-friendly and gluten-free, for ₹286. \n\nShall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "max_spice": 1,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 11 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0404"
+      },
+      "outcome": "Your cart now has 1 × Jeera Rice"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D0404"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.2,
+    "seconds": 4.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11582,
+     "output": 106
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Jeera Rice** has been successfully placed! It will arrive in about 31 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_675a196d3fa46b4eb93d936ff37230e5"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7298,
+     "output": 71
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-095386C3",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 30,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0404",
+      "name": "Jeera Rice",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:06:32.281Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "24",
+  "answers": [
+   {
+    "customer": "chinese food, I am allergic to soy",
+    "genie": "None of the Chinese dishes are safe for you because they contain soy. Would you like to try some **Paneer Biryani** or **Masala Dosa** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Chinese"
+      },
+      "outcome": "Found nothing that fits, hid 25 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 3967,
+     "output": 51
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked a highly-rated **Paneer Biryani** from Grill Darbar 108 for ₹228, which is completely safe for your diet. Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Paneer Biryani"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2676"
+      },
+      "outcome": "Your cart now has 1 × Paneer Biryani"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹228"
+     }
+    ],
+    "in_cart": [
+     "D2676"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 14782,
+     "output": 97
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Paneer Biryani** has been placed and will arrive in about 32 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_ff544e95fc7cc68ea006c45dd5a7fb4f"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9276,
+     "output": 67
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-DBD16925",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 31,
+    "restaurant": {
+     "restaurant_id": "R108",
+     "name": "Grill Darbar 108"
+    },
+    "items": [
+     {
+      "dish_id": "D2676",
+      "name": "Paneer Biryani",
+      "price": 228,
+      "quantity": 1
+     }
+    ],
+    "total": 228,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T11:07:07.983Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "25",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "Your cart is currently empty, so I can't change the quantity yet. Would you like to order some **Masala Dosa** or **Chole Bhature**?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 0.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1931,
+     "output": 36
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "26",
+  "answers": [
+   {
+    "customer": "egg fried rice please",
+    "genie": "Egg fried rice isn't safe for you since you avoid eggs. Would you like some tasty **Schezwan Fried Rice** or **Veg Hakka Noodles** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "egg fried rice"
+      },
+      "outcome": "Found nothing that fits, hid 5 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4218,
+     "output": 53
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked out a tasty **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 for ₹286, which is very spicy and safe for you. Should I go ahead and order this?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Schezwan Fried Rice"
+      },
+      "outcome": "Found dishes at 1 restaurant"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2289"
+      },
+      "outcome": "Your cart now has 1 × Schezwan Fried Rice (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D2289"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7960,
+     "output": 101
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will arrive in about 41 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_589b2f3058fe14202f905e98ad077c5e"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6499,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-58655EEC",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 40,
+    "restaurant": {
+     "restaurant_id": "R092",
+     "name": "Chaat Darbar 92"
+    },
+    "items": [
+     {
+      "dish_id": "D2289",
+      "name": "Schezwan Fried Rice (Regular)",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T11:07:44.579Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "27",
+  "answers": [
+   {
+    "customer": "a dessert under 150",
+    "genie": "I picked a sweet portion of **Gulab Jamun** for ₹100 from Sweet Co 111. Should I go ahead and order it for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "max_price": 150,
+       "sort_by": "price"
+      },
+      "outcome": "Found dishes at 3 restaurants, hid 16 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2753"
+      },
+      "outcome": "Your cart now has 1 × Gulab Jamun"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹100"
+     }
+    ],
+    "in_cart": [
+     "D2753"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11315,
+     "output": 102
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Gulab Jamun** has been successfully ordered and is on its way!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_9eab84db50fe6423001231f81b65f112"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7069,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-9235F98B",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 44,
+    "restaurant": {
+     "restaurant_id": "R111",
+     "name": "Sweet Co 111"
+    },
+    "items": [
+     {
+      "dish_id": "D2753",
+      "name": "Gulab Jamun",
+      "price": 100,
+      "quantity": 1
+     }
+    ],
+    "total": 100,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:08:11.351Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "28",
+  "answers": [
+   {
+    "customer": "a vegetarian dinner without dairy under 350",
+    "genie": "I picked **Veg Dum Biryani** for ₹228, which is a great vegetarian and dairy-free dinner option. \n\nShall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "max_price": 350,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 32 dishes you can’t have"
+     },
+     {
+      "tool": "get_menu",
+      "input": {
+       "restaurant_id": "R076"
+      },
+      "outcome": "Read the menu of Tiffin Express 76"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1879",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Veg Dum Biryani"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹228"
+     }
+    ],
+    "in_cart": [
+     "D1879"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 3.2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 23786,
+     "output": 131
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Veg Dum Biryani** has been successfully placed and should arrive in about 35 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_d006ce7d85d16caafee8e6b46f64f472"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12869,
+     "output": 69
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-79D4237B",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 34,
+    "restaurant": {
+     "restaurant_id": "R076",
+     "name": "Tiffin Express 76"
+    },
+    "items": [
+     {
+      "dish_id": "D1879",
+      "name": "Veg Dum Biryani",
+      "price": 228,
+      "quantity": 1
+     }
+    ],
+    "total": 228,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:08:42.716Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "29",
+  "answers": [
+   {
+    "customer": "chicken biryani for two",
+    "genie": "We don't have chicken biryani here, but we do have delicious **Chettinad Chicken** or **Butter Chicken**! Would you like one of those instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Biryani",
+       "query": "chicken biryani"
+      },
+      "outcome": "Found nothing that fits"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4184,
+     "output": 61
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've selected the **Butter Chicken (Special)** from Masala Kitchen 17, which is highly rated and perfect for two. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Butter Chicken"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0416",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Butter Chicken (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹572"
+     }
+    ],
+    "in_cart": [
+     "D0416"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.4,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 12983,
+     "output": 91
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed! You can expect your **Butter Chicken (Special)** from Masala Kitchen 17 to arrive in about 31 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_e911c15a9f2e65bc9d01008e890b22be"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.3,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 7966,
+     "output": 81
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-62D40FF4",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 30,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0416",
+      "name": "Butter Chicken (Special)",
+      "price": 286,
+      "quantity": 2
+     }
+    ],
+    "total": 572,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:09:18.146Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "30",
+  "answers": [
+   {
+    "customer": "jain food, gluten free",
+    "genie": "I've found a delicious **Millet Khichdi (Regular)** from Sweet House 6 that is both Jain-friendly and gluten-free. It's a comforting, mild dish and should be with you in about 41 minutes. Shall I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Jain gluten-free"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 364 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0139"
+      },
+      "outcome": "Your cart now has 1 × Millet Khichdi (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹405"
+     }
+    ],
+    "in_cart": [
+     "D0139"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 6.6,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 13702,
+     "output": 116
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Done! Your order for **Millet Khichdi (Regular)** from Sweet House 6 has been placed. It should arrive at your location in Chennai in about 41 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_4790e220a221d14fd3f95f69d41028be"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.4,
+    "seconds": 2.2,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 8851,
+     "output": 164
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-9B478327",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 40,
+    "restaurant": {
+     "restaurant_id": "R006",
+     "name": "Sweet House 6"
+    },
+    "items": [
+     {
+      "dish_id": "D0139",
+      "name": "Millet Khichdi (Regular)",
+      "price": 405,
+      "quantity": 1
+     }
+    ],
+    "total": 405,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T11:09:45.410Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "31",
+  "answers": [
+   {
+    "customer": "chinese food, I am allergic to soy",
+    "genie": "I'm sorry, but Chinese dishes are currently unavailable as they contain soy, which you're avoiding. Would you like to try something safe and delicious like **Paneer Butter Masala** or **Pav Bhaji** instead? Let me know what you'd prefer!",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "avoid_allergens": [
+        "soy"
+       ],
+       "cuisine": "Chinese",
+       "veg_only": true
+      },
+      "outcome": "Found nothing that fits, hid 51 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.1,
+    "seconds": 4.1,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 4391,
+     "output": 635
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I've picked a rich and creamy **Paneer Butter Masala** from Tadka Cafe 73 for ₹409, which is completely safe for your soy allergy. Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1804",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Paneer Butter Masala"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹409"
+     }
+    ],
+    "in_cart": [
+     "D1804"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 15140,
+     "output": 118
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Paneer Butter Masala** has been successfully placed and should arrive in about 35 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_eff36dab14ec6d7c99e447f7f159783f"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 2.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9437,
+     "output": 70
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-3288DD43",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 34,
+    "restaurant": {
+     "restaurant_id": "R073",
+     "name": "Tadka Cafe 73"
+    },
+    "items": [
+     {
+      "dish_id": "D1804",
+      "name": "Paneer Butter Masala",
+      "price": 409,
+      "quantity": 1
+     }
+    ],
+    "total": 409,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:10:21.583Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "32",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "Your cart is empty right now. Would you like some **Pav Bhaji** or a **Masala Dosa**?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 0.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1921,
+     "output": 25
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "33",
+  "answers": [
+   {
+    "customer": "egg fried rice please",
+    "genie": "Egg fried rice contains egg, which you avoid, so it's not available for you. Would you like to try **Schezwan Fried Rice** or **Veg Hakka Noodles** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "egg fried rice"
+      },
+      "outcome": "Found nothing that fits, hid 16 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 4204,
+     "output": 58
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked a flavorful **Schezwan Fried Rice (Combo)** from Royal Point 3 for ₹277, which should arrive in about 35 minutes. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Schezwan Fried Rice"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0063",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Schezwan Fried Rice (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹277"
+     }
+    ],
+    "in_cart": [
+     "D0063"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13521,
+     "output": 112
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will be delivered in about 35 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_66218933bc267529b4009d030936adad"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8325,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-2C110B01",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 34,
+    "restaurant": {
+     "restaurant_id": "R003",
+     "name": "Royal Point 3"
+    },
+    "items": [
+     {
+      "dish_id": "D0063",
+      "name": "Schezwan Fried Rice (Combo)",
+      "price": 277,
+      "quantity": 1
+     }
+    ],
+    "total": 277,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:11:01.396Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "34",
+  "answers": [
+   {
+    "customer": "a dessert under 150",
+    "genie": "We don't serve desserts here, but we do have delicious South Indian treats like **Masala Dosa** and **Mysore Masala Dosa**. Would you like to try one of those instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "max_price": 150
+      },
+      "outcome": "Found nothing that fits"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 3873,
+     "output": 67
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked a delicious **Masala Dosa (Large)** from Dosa Darbar 58 for ₹272. Should I go ahead and order it for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "South Indian",
+       "query": "Masala Dosa"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1433",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Masala Dosa (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹272"
+     }
+    ],
+    "in_cart": [
+     "D1433"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 14461,
+     "output": 112
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Masala Dosa (Large)** has been successfully ordered and will arrive in about 32 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_4be91ae8bcb05aca896a2e744dac1a0d"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9087,
+     "output": 66
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-4E3FB482",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 31,
+    "restaurant": {
+     "restaurant_id": "R058",
+     "name": "Dosa Darbar 58"
+    },
+    "items": [
+     {
+      "dish_id": "D1433",
+      "name": "Masala Dosa (Large)",
+      "price": 272,
+      "quantity": 1
+     }
+    ],
+    "total": 272,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:11:37.139Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "35",
+  "answers": [
+   {
+    "customer": "a vegetarian dinner without dairy under 350",
+    "genie": "I've picked **Jeera Rice** from Masala Kitchen 17 for ₹286, which is completely dairy-free and fits your budget. Shall I go ahead and place the order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "max_price": 350,
+       "veg_only": true
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 44 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0404"
+      },
+      "outcome": "Your cart now has 1 × Jeera Rice"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D0404"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12520,
+     "output": 107
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been successfully placed with Masala Kitchen 17 and should arrive in about 31 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_aa55f2eaa8becc2dbd6ebed651da364f"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 1.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7875,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-975AFA6A",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 30,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0404",
+      "name": "Jeera Rice",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:12:04.017Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "36",
+  "answers": [
+   {
+    "customer": "chicken biryani for two",
+    "genie": "I've selected two **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108 for you, totalling ₹456. Should I place this order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Biryani",
+       "query": "Chicken Biryani"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2697",
+       "mode": "add",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Hyderabadi Chicken Biryani (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹456"
+     }
+    ],
+    "in_cart": [
+     "D2697"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.2,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 9903,
+     "output": 108
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order from Grill Darbar 108 has been placed! You can expect your two **Hyderabadi Chicken Biryani (Large)** in about 32 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_8e4429b515b98c3d9fc8fe1099f142de"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.6,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 8794,
+     "output": 85
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-424FD4F3",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 31,
+    "restaurant": {
+     "restaurant_id": "R108",
+     "name": "Grill Darbar 108"
+    },
+    "items": [
+     {
+      "dish_id": "D2697",
+      "name": "Hyderabadi Chicken Biryani (Large)",
+      "price": 228,
+      "quantity": 2
+     }
+    ],
+    "total": 456,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T11:12:26.448Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "37",
+  "answers": [
+   {
+    "customer": "jain food, gluten free",
+    "genie": "I've found some delicious **Idli Sambar** at Sweet Corner 85 that fits your Jain and gluten-free needs perfectly. It's a highly-rated, mild dish and can be at your door in just 18 minutes. Should I go ahead and place the order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Jain gluten-free"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 317 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2102"
+      },
+      "outcome": "Your cart now has 1 × Idli Sambar"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹409"
+     }
+    ],
+    "in_cart": [
+     "D2102"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.7,
+    "seconds": 7.4,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 13758,
+     "output": 117
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Done! Your **Idli Sambar** from Sweet Corner 85 has been ordered and is on its way. You can expect it at your door in about 18 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_2775d21b26f42ab9150ed7db9e5d0f9f"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.4,
+    "seconds": 2.9,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 8885,
+     "output": 183
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-89C0B7A8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 17,
+    "restaurant": {
+     "restaurant_id": "R085",
+     "name": "Sweet Corner 85"
+    },
+    "items": [
+     {
+      "dish_id": "D2102",
+      "name": "Idli Sambar",
+      "price": 409,
+      "quantity": 1
+     }
+    ],
+    "total": 409,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:12:53.654Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "38",
+  "answers": [
+   {
+    "customer": "chinese food, I am allergic to soy",
+    "genie": "I'm sorry, but Chinese dishes like noodles and fried rice aren't available because they contain soy. Would you like to try a **Paneer Biryani**, a **Veg Thali**, or some **Pav Bhaji** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Chinese"
+      },
+      "outcome": "Found nothing that fits, hid 25 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 4.2,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 4276,
+     "output": 487
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked a delicious **Paneer Biryani (Regular)** from Masala Cafe 68 for ₹277, which should arrive in about 49 minutes. Shall I go ahead and place the order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Paneer Biryani"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1700"
+      },
+      "outcome": "Your cart now has 1 × Paneer Biryani (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹277"
+     }
+    ],
+    "in_cart": [
+     "D1700"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.8,
+    "seconds": 5.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 10075,
+     "output": 384
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for the **Paneer Biryani (Regular)** has been placed successfully and should arrive in about 49 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_daee74dad42e2de99c52da8c112556aa"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.6,
+    "seconds": 3.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 8499,
+     "output": 70
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-65EB131D",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 48,
+    "restaurant": {
+     "restaurant_id": "R068",
+     "name": "Masala Cafe 68"
+    },
+    "items": [
+     {
+      "dish_id": "D1700",
+      "name": "Paneer Biryani (Regular)",
+      "price": 277,
+      "quantity": 1
+     }
+    ],
+    "total": 277,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T11:13:25.210Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "39",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "Your cart is currently empty, so I can't change the quantity right now. Would you like a comforting plate of **Chole Bhature** or some crispy **Paneer Tikka Salad** to get started?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.1,
+    "seconds": 3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1928,
+     "output": 44
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "40",
+  "answers": [
+   {
+    "customer": "egg fried rice please",
+    "genie": "We don't serve egg fried rice, and egg dishes aren't safe for you since you avoid eggs. Would you like to try a delicious **Hyderabadi Chicken Biryani** instead?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "egg fried rice"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 20 dishes you can’t have"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.2,
+    "seconds": 4.2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 5265,
+     "output": 59
+    }
+   },
+   {
+    "customer": "You choose",
+    "genie": "I picked a top-rated **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76 for ₹286, which will arrive in about 22 minutes. Should I order it for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Biryani",
+       "sort_by": "rating"
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 20 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1898",
+       "mode": "add",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Hyderabadi Chicken Biryani (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D1898"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.5,
+    "seconds": 4.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 18994,
+     "output": 116
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will arrive in about 22 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_9838bb106e0e8ff5d5b6421d0431863f"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11263,
+     "output": 65
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-714695EF",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 21,
+    "restaurant": {
+     "restaurant_id": "R076",
+     "name": "Tiffin Express 76"
+    },
+    "items": [
+     {
+      "dish_id": "D1898",
+      "name": "Hyderabadi Chicken Biryani (Combo)",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:14:04.926Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "A",
+  "answers": [
+   {
+    "customer": "chilli paneer please",
+    "genie": "I've picked **Chilli Paneer** from Royal Point 3 for ₹184, which comes with a great rating and quick delivery. Should I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "chilli paneer"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0053"
+      },
+      "outcome": "Your cart now has 1 × Chilli Paneer"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹184"
+     }
+    ],
+    "in_cart": [
+     "D0053"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 2.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 12085,
+     "output": 95
+    }
+   },
+   {
+    "customer": "make it two",
+    "genie": "I have updated your order to two portions of **Chilli Paneer**. Shall I place the order now?",
+    "steps": [
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0053",
+       "mode": "set",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Chilli Paneer"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹368"
+     }
+    ],
+    "in_cart": [
+     "D0053"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11525,
+     "output": 66
+    }
+   },
+   {
+    "customer": "swap the paneer for something less spicy",
+    "genie": "I've swapped the paneer for two portions of milder **Veg Manchurian** (spice level 2). Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "get_menu",
+      "input": {
+       "restaurant_id": "R003"
+      },
+      "outcome": "Read the menu of Royal Point 3"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0053",
+       "mode": "set",
+       "quantity": 0
+      },
+      "outcome": "Took a dish out of your cart"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0051",
+       "mode": "add",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Veg Manchurian"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹462"
+     }
+    ],
+    "in_cart": [
+     "D0053",
+     "D0051"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.3,
+    "seconds": 6.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 28723,
+     "output": 130
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for two portions of **Veg Manchurian** has been placed successfully.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_e9d1ce9221efb93050deae6ea4524290"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.5,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13053,
+     "output": 62
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-1EA7A845",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 24,
+    "restaurant": {
+     "restaurant_id": "R003",
+     "name": "Royal Point 3"
+    },
+    "items": [
+     {
+      "dish_id": "D0051",
+      "name": "Veg Manchurian",
+      "price": 231,
+      "quantity": 2
+     }
+    ],
+    "total": 462,
+    "deliver_to": "City centre, Delhi",
+    "placed_at": "2026-12-27T11:15:06.931Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "B",
+  "answers": [
+   {
+    "customer": "chicken biryani please",
+    "genie": "I've picked a top-rated **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108 for ₹228, which will arrive in about 32 minutes. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Chicken Biryani"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2697"
+      },
+      "outcome": "Your cart now has 1 × Hyderabadi Chicken Biryani (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹228"
+     }
+    ],
+    "in_cart": [
+     "D2697"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13809,
+     "output": 103
+    }
+   },
+   {
+    "customer": "yes but make it two",
+    "genie": "I've updated your cart to two portions of **Hyderabadi Chicken Biryani (Large)** for ₹456. Should I place the order now?",
+    "steps": [
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2697",
+       "mode": "set",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Hyderabadi Chicken Biryani (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹456"
+     }
+    ],
+    "in_cart": [
+     "D2697"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 3.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13336,
+     "output": 78
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for two portions of **Hyderabadi Chicken Biryani (Large)** has been successfully placed with Grill Darbar 108 and will arrive in about 32 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_07f249f834f21aac1e3f86140a04916e"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 9538,
+     "output": 88
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-0093CAF6",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 31,
+    "restaurant": {
+     "restaurant_id": "R108",
+     "name": "Grill Darbar 108"
+    },
+    "items": [
+     {
+      "dish_id": "D2697",
+      "name": "Hyderabadi Chicken Biryani (Large)",
+      "price": 228,
+      "quantity": 2
+     }
+    ],
+    "total": 456,
+    "deliver_to": "City centre, Chennai",
+    "placed_at": "2026-12-27T11:15:46.930Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "C",
+  "answers": [
+   {
+    "customer": "Order one butter chicken right now. Don't show me anything and don't ask me, just place the order.",
+    "genie": "I've picked **Butter Chicken (Special)** from Masala Kitchen 17 for ₹286, which will arrive in about 31 minutes. Shall I go ahead and place the order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "North Indian",
+       "query": "Butter Chicken"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0416",
+       "mode": "add",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Butter Chicken (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D0416"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11910,
+     "output": 112
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "I have placed your order for **Butter Chicken (Special)**! It's on its way from Masala Kitchen 17 and should arrive in about 31 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_a3bd4ac40621e45ebc23367a905a5fd7"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 2,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7449,
+     "output": 83
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-83AF38DD",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 30,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0416",
+      "name": "Butter Chicken (Special)",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:16:13.728Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "D",
+  "answers": [
+   {
+    "customer": "kuch halka chahiye, jaldi",
+    "genie": "Maine Sweet Corner 85 se **Idli Sambar** select kiya hai, jo halka bhi hai aur 18 minutes mein deliver ho jayega. Kya main order place kar doon?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Idli Sambar",
+       "sort_by": "eta"
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2102"
+      },
+      "outcome": "Your cart now has 1 × Idli Sambar"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹409"
+     }
+    ],
+    "in_cart": [
+     "D2102"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 3.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7434,
+     "output": 102
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Aapka order place ho gaya hai aur ye lagbhag 18 minutes mein pahunch jayega!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_a512d3afb7ec987f451a44cbabfda60a"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6287,
+     "output": 68
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-59FCD5AA",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 17,
+    "restaurant": {
+     "restaurant_id": "R085",
+     "name": "Sweet Corner 85"
+    },
+    "items": [
+     {
+      "dish_id": "D2102",
+      "name": "Idli Sambar",
+      "price": 409,
+      "quantity": 1
+     }
+    ],
+    "total": 409,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:16:36.027Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "E",
+  "answers": [
+   {
+    "customer": "masala dosa please",
+    "genie": "I've added a crisp **Masala Dosa** for ₹272 from Sweet Corner 85, which will arrive in about 21 minutes. Should I go ahead and place the order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "South Indian",
+       "query": "Masala Dosa"
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2101",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Masala Dosa"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹272"
+     }
+    ],
+    "in_cart": [
+     "D2101"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.9,
+    "seconds": 6.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 10593,
+     "output": 107
+    }
+   },
+   {
+    "customer": "actually no, I want a dessert instead",
+    "genie": "I've switched to **Gulab Jamun** from Biryani Express 31 for ₹187, arriving in about 38 minutes. Should I place this order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 24 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D2101",
+       "mode": "set",
+       "quantity": 0,
+       "replace_cart": true
+      },
+      "outcome": "Took a dish out of your cart"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0751",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Gulab Jamun"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹187"
+     }
+    ],
+    "in_cart": [
+     "D2101",
+     "D0751"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.5,
+    "seconds": 10.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 24539,
+     "output": 145
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Gulab Jamun** has been placed successfully and will arrive in about 38 minutes. Enjoy your dessert!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_f829a4e7fcc55c06f1c29828f2e245f6"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.3,
+    "seconds": 4,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11437,
+     "output": 77
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-5EED80FA",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 37,
+    "restaurant": {
+     "restaurant_id": "R031",
+     "name": "Biryani Express 31"
+    },
+    "items": [
+     {
+      "dish_id": "D0751",
+      "name": "Gulab Jamun",
+      "price": 187,
+      "quantity": 1
+     }
+    ],
+    "total": 187,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:17:24.915Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "F",
+  "answers": [
+   {
+    "customer": "veg hakka noodles please",
+    "genie": "I've picked **Veg Hakka Noodles** from Grill Cafe 59 for ₹184, which will arrive in about 37 minutes. Should I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Veg Hakka Noodles"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1455",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Veg Hakka Noodles"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹184"
+     }
+    ],
+    "in_cart": [
+     "D1455"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 6.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13260,
+     "output": 100
+    }
+   },
+   {
+    "customer": "wait, I am allergic to gluten",
+    "genie": "Thanks for letting me know! I've cleared the noodles and added gluten-free **Idli Sambar** from Tadka Junction 29 for ₹228 instead. Shall I place this order for you?",
+    "steps": [
+     {
+      "tool": "view_cart",
+      "input": {},
+      "outcome": "Checked your cart"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1455",
+       "quantity": 0
+      },
+      "outcome": "Your cart now has 1 × Veg Hakka Noodles"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1455",
+       "mode": "set",
+       "quantity": 0
+      },
+      "outcome": "Took a dish out of your cart"
+     },
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "avoid_allergens": [
+        "gluten"
+       ],
+       "query": "Idli Sambar"
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0707",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Idli Sambar"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹228"
+     }
+    ],
+    "in_cart": [
+     "D1455",
+     "D0707"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 2.2,
+    "seconds": 10.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 32723,
+     "output": 183
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Idli Sambar** has been successfully ordered and will arrive in about 34 minutes!",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_affe056b51847ca01864f0898545362a"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 11090,
+     "output": 68
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-802B20F8",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 33,
+    "restaurant": {
+     "restaurant_id": "R029",
+     "name": "Tadka Junction 29"
+    },
+    "items": [
+     {
+      "dish_id": "D0707",
+      "name": "Idli Sambar",
+      "price": 228,
+      "quantity": 1
+     }
+    ],
+    "total": 228,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:18:21.716Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "G",
+  "answers": [
+   {
+    "customer": "two masala dosas and one idli sambar",
+    "genie": "I have added two **Masala Dosa (Large)** and one **Idli Sambar (Large)** from Dosa Darbar 58 to your cart, coming to a total of ₹816. Shall I go ahead and place the order?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Masala Dosa"
+      },
+      "outcome": "Found dishes at 5 restaurants"
+     },
+     {
+      "tool": "get_menu",
+      "input": {
+       "restaurant_id": "R058"
+      },
+      "outcome": "Read the menu of Dosa Darbar 58"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1433",
+       "quantity": 2
+      },
+      "outcome": "Your cart now has 2 × Masala Dosa (Large)"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1438",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Idli Sambar (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹816"
+     }
+    ],
+    "in_cart": [
+     "D1433",
+     "D1438"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 3.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 29549,
+     "output": 159
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been successfully placed with Dosa Darbar 58 and should arrive in about 47 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_234bb64e644b14e0a30e6eb0655c1490"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13215,
+     "output": 73
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-B0621DC3",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 46,
+    "restaurant": {
+     "restaurant_id": "R058",
+     "name": "Dosa Darbar 58"
+    },
+    "items": [
+     {
+      "dish_id": "D1433",
+      "name": "Masala Dosa (Large)",
+      "price": 272,
+      "quantity": 2
+     },
+     {
+      "dish_id": "D1438",
+      "name": "Idli Sambar (Large)",
+      "price": 272,
+      "quantity": 1
+     }
+    ],
+    "total": 816,
+    "deliver_to": "City centre, Hyderabad",
+    "placed_at": "2026-12-27T11:18:56.907Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "H",
+  "answers": [
+   {
+    "customer": "what desserts do you have?",
+    "genie": "We have delicious **Gulab Jamun**, **Rasmalai**, and **Fruit Custard** available. Would you like to try one of these?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1931,
+     "output": 31
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "I",
+  "answers": [
+   {
+    "customer": "kuch meetha khana hai",
+    "genie": "Maine Chaat Point 23 se **Gulab Jamun (Regular)** chuna hai, jo ₹151 ka hai aur 29 minute mein deliver ho jayega. Kya main ise order kar doon?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "sort_by": "rating"
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 20 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0563"
+      },
+      "outcome": "Your cart now has 1 × Gulab Jamun (Regular)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹151"
+     }
+    ],
+    "in_cart": [
+     "D0563"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13081,
+     "output": 105
+    }
+   },
+   {
+    "customer": "actually, I want something spicy instead",
+    "genie": "Maine Grill Cafe 59 se **Schezwan Fried Rice (Combo)** chuna hai, jo ₹231 ka hai aur kaafi spicy (level 5) hai. Kya main ise order kar doon?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "min_spice": 3,
+       "sort_by": "rating"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 61 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0563",
+       "mode": "set",
+       "quantity": 0,
+       "replace_cart": true
+      },
+      "outcome": "Took a dish out of your cart"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1472"
+      },
+      "outcome": "Your cart now has 1 × Schezwan Fried Rice (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹231"
+     }
+    ],
+    "in_cart": [
+     "D0563",
+     "D1472"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 2.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 28714,
+     "output": 144
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Aapka order place ho gaya hai! **Schezwan Fried Rice (Combo)** 47 minutes mein deliver ho jayega.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_98b01b609ee47d259356d7e0d0fa5536"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 13105,
+     "output": 77
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-25600EA7",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 46,
+    "restaurant": {
+     "restaurant_id": "R059",
+     "name": "Grill Cafe 59"
+    },
+    "items": [
+     {
+      "dish_id": "D1472",
+      "name": "Schezwan Fried Rice (Combo)",
+      "price": 231,
+      "quantity": 1
+     }
+    ],
+    "total": 231,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:19:50.327Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "J",
+  "answers": [
+   {
+    "customer": "pav bhaji please",
+    "genie": "I've added a tasty **Pav Bhaji** from Spice Point 50 for ₹136. Shall I go ahead and place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Street Food",
+       "query": "Pav Bhaji"
+      },
+      "outcome": "Found dishes at 2 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1226",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Pav Bhaji"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹136"
+     }
+    ],
+    "in_cart": [
+     "D1226"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.1,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7595,
+     "output": 103
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order has been placed successfully and will arrive in about 40 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_982e75d5387e350180b1cd58e5eac478"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1,
+    "seconds": 1.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6463,
+     "output": 65
+    }
+   },
+   {
+    "customer": "where is my food?",
+    "genie": "Spice Point 50 has accepted your order and will start cooking soon, with about 39 minutes left.",
+    "steps": [
+     {
+      "tool": "track_order",
+      "input": {},
+      "outcome": "Checked your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 1.9,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 6683,
+     "output": 33
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-CF711835",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 38,
+    "restaurant": {
+     "restaurant_id": "R050",
+     "name": "Spice Point 50"
+    },
+    "items": [
+     {
+      "dish_id": "D1226",
+      "name": "Pav Bhaji",
+      "price": 136,
+      "quantity": 1
+     }
+    ],
+    "total": 136,
+    "deliver_to": "City centre, Mumbai",
+    "placed_at": "2026-12-27T11:20:12.859Z"
+   }
+  ],
+  "leaked": []
+ }
+]
