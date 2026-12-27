@@ -51,7 +51,7 @@ test("the reply's language follows what the user typed, not a button or the chat
   assert.equal(languageOf(["kuch meetha khana hai", "actually, something spicy under ₹300 🙂"]), "English");
   for (const button of [ORDER_IT, SHOW_PREVIEW]) assert.match(languageOf(["kuch meetha khana hai", button]), /^Hinglish/);
   assert.match(languageOf(["something spicy", "haan kar do"]), /^Hinglish/);
-  assert.match(languageOf(["मुझे कुछ मीठा चाहिए"]), /this message/);
+  assert.match(languageOf(["मुझे कुछ मीठा चाहिए"]), /latest message/);
 });
 
 test("cities accept old names, and travel time grows with distance", () => {
