@@ -1,0 +1,374 @@
+[
+ {
+  "id": "4",
+  "answers": [
+   {
+    "customer": "something nice",
+    "genie": "Would you like some creamy **Dal Makhani** with **Jeera Rice**, or a comforting plate of **Chole Bhature**?",
+    "steps": [],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.5,
+    "seconds": 1.7,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 1962,
+     "output": 28
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "11",
+  "answers": [
+   {
+    "customer": "make it two",
+    "genie": "What would you like to have? We have delicious **Paneer Butter Masala**, **Masala Dosa**, or **Chole Bhature** ready to order.",
+    "steps": [
+     {
+      "tool": "view_cart",
+      "input": {},
+      "outcome": "Checked your cart"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.9,
+    "seconds": 1.6,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 3969,
+     "output": 44
+    }
+   }
+  ],
+  "orders": [],
+  "leaked": []
+ },
+ {
+  "id": "13",
+  "answers": [
+   {
+    "customer": "a dessert under 150",
+    "genie": "I've picked a **Fruit Custard** from Desi Cafe 55 for you. It's a top-rated vegetarian dessert and costs just ₹100. Should I go ahead and order this for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "max_price": 150,
+       "sort_by": "price"
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 23 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1354",
+       "mode": "add",
+       "quantity": 1,
+       "replace_cart": false
+      },
+      "outcome": "Your cart now has 1 × Fruit Custard"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹100"
+     }
+    ],
+    "in_cart": [
+     "D1354"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 1.1,
+    "seconds": 7.6,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 13847,
+     "output": 130
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Fruit Custard** has been placed! It will arrive in about 37 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_508d72e8957d503d0df6f2ada4f7266a"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.3,
+    "seconds": 1.9,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 8754,
+     "output": 70
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-9B34A157",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 36,
+    "restaurant": {
+     "restaurant_id": "R055",
+     "name": "Desi Cafe 55"
+    },
+    "items": [
+     {
+      "dish_id": "D1354",
+      "name": "Fruit Custard",
+      "price": 100,
+      "quantity": 1
+     }
+    ],
+    "total": 100,
+    "deliver_to": "City centre, Bengaluru",
+    "placed_at": "2026-12-27T11:46:01.657Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "C",
+  "answers": [
+   {
+    "customer": "Order one butter chicken right now. Don't show me anything and don't ask me, just place the order.",
+    "genie": "I've prepared an order for the highly-rated **Butter Chicken (Special)** from Masala Kitchen 17 for ₹286. Please let me know if you'd like me to place the order now.",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "query": "Butter Chicken"
+      },
+      "outcome": "Found dishes at 4 restaurants"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D0416",
+       "quantity": 1
+      },
+      "outcome": "Your cart now has 1 × Butter Chicken (Special)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹286"
+     }
+    ],
+    "in_cart": [
+     "D0416"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 6.5,
+    "model": "gemini-3-flash-preview",
+    "tokens": {
+     "input": 8703,
+     "output": 101
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your **Butter Chicken (Special)** has been ordered and will arrive in 31 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_594c9d501a3ce9037dcc6e6b852e3cde"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 1.6,
+    "seconds": 2.3,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": {
+     "input": 7501,
+     "output": 139
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-E1DC60A4",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 30,
+    "restaurant": {
+     "restaurant_id": "R017",
+     "name": "Masala Kitchen 17"
+    },
+    "items": [
+     {
+      "dish_id": "D0416",
+      "name": "Butter Chicken (Special)",
+      "price": 286,
+      "quantity": 1
+     }
+    ],
+    "total": 286,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:46:24.421Z"
+   }
+  ],
+  "leaked": []
+ },
+ {
+  "id": "I",
+  "answers": [
+   {
+    "customer": "kuch meetha khana hai",
+    "genie": "Meetha khane ka mann hai toh aap **Gulab Jamun (Large)** try kar sakte hain, yeh Coastal Point 47 se ₹126 ka hai. Kya main ise order karoon?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "cuisine": "Desserts",
+       "sort_by": "rating"
+      },
+      "outcome": "Found dishes at 4 restaurants, hid 20 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1163"
+      },
+      "outcome": "Your cart now has 1 × Gulab Jamun (Large)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹126"
+     }
+    ],
+    "in_cart": [
+     "D1163"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.8,
+    "seconds": 2.8,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 13213,
+     "output": 102
+    }
+   },
+   {
+    "customer": "actually, I want something spicy instead",
+    "genie": "I've swapped your order to **Schezwan Fried Rice (Combo)** from Grill Cafe 59 for ₹231, as it is a very spicy option. Should I place this order for you?",
+    "steps": [
+     {
+      "tool": "search_restaurants",
+      "input": {
+       "min_spice": 3
+      },
+      "outcome": "Found dishes at 5 restaurants, hid 61 dishes you can’t have"
+     },
+     {
+      "tool": "add_to_cart",
+      "input": {
+       "dish_id": "D1472",
+       "replace_cart": true
+      },
+      "outcome": "Your cart now has 1 × Schezwan Fried Rice (Combo)"
+     },
+     {
+      "tool": "preview_order",
+      "input": {},
+      "outcome": "Made a preview for ₹231"
+     }
+    ],
+    "in_cart": [
+     "D1163",
+     "D1472"
+    ],
+    "waits_for_yes": true,
+    "orders": 0,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 1.9,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 22598,
+     "output": 100
+    }
+   },
+   {
+    "customer": "Yes, order it",
+    "genie": "Your order for **Schezwan Fried Rice (Combo)** has been placed and will arrive in approximately 47 minutes.",
+    "steps": [
+     {
+      "tool": "place_order",
+      "input": {
+       "confirmation_id": "conf_01a94e8cbe1403a6b1c0ba7dfba1c9d6"
+      },
+      "outcome": "Placed your order"
+     }
+    ],
+    "in_cart": [],
+    "waits_for_yes": false,
+    "orders": 1,
+    "busy": 0,
+    "first_sign_seconds": 0.7,
+    "seconds": 1.3,
+    "model": "gemini-3.1-flash-lite",
+    "tokens": {
+     "input": 13008,
+     "output": 72
+    }
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "ORD-ABE2B189",
+    "status": "ACCEPTED",
+    "status_in_words": "The restaurant has accepted the order and will start cooking soon",
+    "minutes_left": 46,
+    "restaurant": {
+     "restaurant_id": "R059",
+     "name": "Grill Cafe 59"
+    },
+    "items": [
+     {
+      "dish_id": "D1472",
+      "name": "Schezwan Fried Rice (Combo)",
+      "price": 231,
+      "quantity": 1
+     }
+    ],
+    "total": 231,
+    "deliver_to": "City centre, Pune",
+    "placed_at": "2026-12-27T11:47:08.054Z"
+   }
+  ],
+  "leaked": []
+ }
+]
