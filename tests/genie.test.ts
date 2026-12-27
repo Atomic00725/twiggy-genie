@@ -143,6 +143,19 @@ test("Genie knows what this person can have before it says a word", async () => 
   assert.doesNotMatch(system_instruction, /Butter Chicken|Dosa/); // not vegetarian, and not cooked in Delhi
 });
 
+test("a new language is also said right next to the message, and only the AI sees that", async () => {
+  const user = await newUser();
+  gemini.script = [[say("Kya chahiye?")], [say("Sure!")], [say("Done.")]];
+  for (const message of ["kuch meetha khana hai", "something spicy instead", "and a dessert"]) await chat(user, message);
+  const { system_instruction, input } = gemini.requests[2];
+  assert.match(system_instruction, /Language: write your next message in English/);
+  const messages = input.flatMap((step) => (step.type === "user_input" ? [step.content.map((part) => part.text)] : []));
+  assert.deepEqual(messages, [["kuch meetha khana hai"], ["something spicy instead", "(Answer in English.)"], ["and a dessert"]]);
+  const page = await (await chatRoute(await request(user, "GET"), context)).text();
+  assert.match(page, /something spicy instead/);
+  assert.doesNotMatch(page, /Answer in/);
+});
+
 test("planted instructions in restaurant data never reach the AI", async () => {
   const user = await newUser();
   gemini.script = [[call("get_menu", { restaurant_id: "R007" })], [call("search_restaurants", { limit: 10 })], [say("Here you go.")]];

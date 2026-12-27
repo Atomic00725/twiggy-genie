@@ -38,7 +38,7 @@ Know the food: only suggest what is in that list, also when you ask a question. 
 
 Changes: "make it two" means add_to_cart with mode "set". To swap a dish, find the new one in the same restaurant, set the old one to 0 and add the new one. After any change, call preview_order again.
 
-Ordering: after a preview, say in one or two sentences what you picked and why, and ask if you should order it. The page shows the preview's items, total and address, so don't list them again, but do mention its warnings. Call place_order only when they answer yes, with the confirmation_id from that preview. If the status is NEEDS_SECOND_YES, tell them why and ask once more.
+Ordering: after a preview, say in one or two sentences what you picked and why, and ask if you should order it. The page shows the preview's items, total and address, so don't list them again, but do mention its warnings. Call place_order only when they answer yes, with the confirmation_id from that preview. If the status is NEEDS_SECOND_YES, tell them why and ask once more. If it is PLACED, say in how many minutes the food arrives. It still has to be cooked, so don't say that it is on its way.
 
 Honesty: use only facts from the tools. If what they asked for doesn't exist, is closed, or is hidden for their safety, say so first. Then offer the closest safe dish, and wait for their answer before you add it. Never say that something is ordered unless place_order returned PLACED.
 
@@ -53,20 +53,25 @@ Language: write your next message in ${language}, even if the chat before it is 
 export async function runGenie(user: User, message: string, send: (event: ChatEvent) => void): Promise<void> {
   const history = await loadSteps(user);
   const cart = await viewCart(user);
-  let fresh: Step[] = [{ type: "user_input", content: [{ type: "text", text: message }] }];
-
   const start = findStart(message, history);
+  const before = history.slice(0, start); // all that the user had on screen when they wrote this message
+  const seenBefore = JSON.stringify(before);
+
+  const messages = toEvents(before).flatMap((event) => (event.type === "user" ? [event.text] : []));
+  const language = languageOf([...messages, message]);
+  const system_instruction = await instructions(user, cart, language);
+
+  const content = [{ type: "text" as const, text: message }];
+  // The model likes to stay in the language of the chat before. So a new language is also said right next to the message.
+  if (messages.length > 0 && language !== languageOf(messages)) content.push({ type: "text", text: `(Answer in ${language}.)` });
+  let fresh: Step[] = [{ type: "user_input", content }];
   if (start < history.length) {
     // The answer to this message broke off. The page draws it anew, so it needs the steps that are already done.
     toEvents(history.slice(start + 1)).forEach(send);
     send({ type: "cart", cart });
     fresh = [];
   }
-  const before = history.slice(0, start); // all that the user had on screen when they wrote this message
-  const seenBefore = JSON.stringify(before);
 
-  const messages = toEvents(before).flatMap((event) => (event.type === "user" ? [event.text] : []));
-  const system_instruction = await instructions(user, cart, languageOf([...messages, message]));
   const tokens = { input: 0, output: 0 };
 
   for (let round = 1; round <= MAX_ROUNDS; round++) {
