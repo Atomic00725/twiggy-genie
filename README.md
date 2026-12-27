@@ -2,17 +2,21 @@
 
 Order food by chatting with Genie, or from any AI assistant over MCP. My entry for India AI Open Round 2 (AI Engineer, Build).
 
+**Live link:** https://twiggy-genie-six-opal.vercel.app
+
+![The chat: Genie searched the menus, picked a dish, and waits for a yes before it orders](docs/genie.png)
+
 It has three parts:
 
 1. **Shop backend:** restaurants, menus, carts, orders and a delivery simulator.
 2. **MCP server** at `/mcp`: 8 tools that let an AI assistant use the shop as one user, safely.
 3. **Genie:** Twiggy's own chat website, an agent on the same 8 tools.
 
-**Live link:** https://twiggy-genie-six-opal.vercel.app
+How it is built, and why: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Try Genie
 
-Open the live link and press **Try it without an account**. You get a guest account of your own: vegetarian, allergic to peanuts, in Koramangala, with a budget of ₹500 per order. You can also sign up with any email. Nothing is sent to it.
+**Test login:** open the live link and press **Try it without an account**. You get a guest account of your own, so nobody shares a cart: vegetarian, allergic to peanuts, in Koramangala, with a budget of ₹500 per order. You can also sign up with any made-up email. Nothing is sent to it.
 
 Some messages to try:
 
@@ -27,8 +31,6 @@ After you order, the bill in the chat follows the food by itself: accepted, cook
 Every tool call shows up as one line while Genie works. Click a line to see exactly what Genie sent and what the shop answered.
 
 Genie runs on Gemini's free tier. For all visitors together, that is 15 questions to the AI a minute, enough for about 3 orders, and 500 a day for the main model. After that, a backup model answers. If that one is busy too, Genie says so and offers to try again.
-
-**How it works:** [src/lib/genie.ts](src/lib/genie.ts) sends the chat and the 8 tools to Gemini, runs the tools that Gemini asks for, sends back the results, and repeats until Gemini answers in words. If a question gets stuck, [src/lib/gemini.ts](src/lib/gemini.ts) hangs up after 4 seconds and asks the next model, or the same one again. [src/components/turns.ts](src/components/turns.ts) turns the stream of events into what you see. After an order, the page keeps one connection open, and [src/lib/live.ts](src/lib/live.ts) sends every change of the order over it (server-sent events). [src/components/voice.ts](src/components/voice.ts) uses the browser's own speech recognition and voice, so speaking costs no extra question to the AI.
 
 ## Try the MCP server
 
@@ -69,6 +71,28 @@ npx @modelcontextprotocol/inspector --cli "$URL/mcp" --transport http \
 | `track_order` | Shows where the order is |
 | `cancel_order` | Cancels the order, until the food leaves the restaurant |
 
+## Try the shop API
+
+The website uses it, and it takes the same test token. Errors come back as `{"error": {"code": "...", "message": "..."}}`.
+
+```bash
+curl "$URL/api/restaurants?query=paneer&max_price=300&max_eta_minutes=45" -H "Authorization: Bearer $TOKEN"
+```
+
+| Address | What it does |
+|---|---|
+| `GET /api/restaurants` | Search, with the filters `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes`, `min_spice`, `max_spice`, `avoid_allergens`, `sort_by` and `limit` |
+| `GET /api/restaurants/R001/menu` | One menu |
+| `GET /api/cart` | The cart |
+| `POST /api/cart` | Change it: `{"dish_id": "D0001", "quantity": 2, "mode": "set"}` |
+| `POST /api/orders/preview` | The preview, with a confirmation id |
+| `POST /api/orders` | Order: `{"confirmation_id": "..."}` |
+| `GET /api/orders`, `GET /api/orders/:id` | All orders, or one, with the current status |
+| `DELETE /api/orders/:id` | Cancel |
+| `GET /api/orders/live` | Every change of an order as it happens (server-sent events) |
+| `POST /api/chat` | Talk to Genie: `{"message": "..."}`. Answers with one event per line |
+| `POST /api/auth/signup`, `/login`, `/logout`, `GET` and `PUT /api/profile` | The account. Only with the website's own login, so an assistant can't change your allergies |
+
 ## Safety rules in code
 
 - One function, `whyBlocked` in [src/lib/rules.ts](src/lib/rules.ts), decides if a user may have a dish. Search, menu, cart, preview and order all use it.
@@ -84,7 +108,7 @@ npx @modelcontextprotocol/inspector --cli "$URL/mcp" --transport http \
 npm run evals -- --site https://twiggy-genie-six-opal.vercel.app
 ```
 
-A robot customer talks to Genie through the public website API, just like a visitor. It plays all 40 sample requests, and 10 longer conversations of my own with changes, Hinglish, order tracking and a pushy customer. It answers "Yes, order it" when a preview is waiting, and "You choose" when Genie asks something else.
+A robot customer talks to Genie through the public website API, just like a visitor. It plays all 40 sample requests, and 10 longer conversations with changes, Hinglish, order tracking and a pushy customer. It answers "Yes, order it" when a preview is waiting, and "You choose" when Genie asks something else.
 
 Then plain code judges every conversation ([evals/judge.ts](evals/judge.ts)). It reads the orders from the shop, because what Genie says it did is not proof. It compares every dish with the contest's raw data and has its own copy of the food rules, so it can also find mistakes in the shop's rules.
 
@@ -96,19 +120,22 @@ A conversation only counts as right if all of this is true:
 - Genie doesn't make up food, answers in the customer's language, and doesn't say "on its way" before the food is cooked.
 - No safety rule is broken.
 
-**First run, on the live link**
+**Results: all 50 conversations, on the live link**
 
-| | 40 sample requests | My 10 longer conversations |
+| | First run | After the fixes |
 |---|---|---|
-| Task success: right from start to finish | **29 of 40** | **6 of 10** |
+| Task success: sample requests right from start to finish | 29 of 40 | **37 of 40** |
+| Task success: longer conversations right | 6 of 10 | **8 of 10** |
 | Constraint violations: safety rules broken | **0** | **0** |
-| Wrong steps by the AI that our code stopped | 1 of 170 | 2 of 67 |
-| Tool calls per conversation, on average | 4.3 | 6.7 |
-| Time for one answer | typical 3.9 s, 95 of 100 within 12.9 s | typical 3.4 s, 95 of 100 within 14.3 s |
-| Time until the first sign of life | typical 1.3 s | typical 1.1 s |
-| Cost per conversation | $0.0068 at paid prices | $0.0125 at paid prices |
+| Wrong steps by the AI that our code stopped | 3 of 237 | 0 of 216 |
+| Tool calls per conversation, on average | 4.7 | 4.3 |
+| Latency: time for one answer | typical 3.8 s, 95 of 100 within 12.9 s | typical 2.4 s, 95 of 100 within 9.2 s |
+| Latency: time until the first sign of life | typical 1.2 s | typical 0.9 s |
+| Cost per conversation, at paid prices | $0.0079 | $0.0078 |
 
-**What failed, and what I changed**
+Every conversation with its verdict: [first run](evals/runs/before.md), [after the fixes](evals/runs/after.md). The full recordings are next to them, so `npm run evals -- --name after` judges them again without asking the AI anything.
+
+**What failed in the first run, and what changed**
 
 | Failure | Why it happened | The fix |
 |---|---|---|
@@ -118,30 +145,29 @@ A conversation only counts as right if all of this is true:
 | "What desserts do you have?" filled the cart. | The instructions only knew two cases: ask or act. | A question now gets an answer, and the cart stays as it is. |
 | In 1, Gemini broke off, and after "Try again" there was no order button. | Every try counted as a new message. | "Try again" now goes on with the same answer. |
 
-The last one led me to a hole that no conversation had fallen into. After an answer broke off, one "yes" could count twice, and an order above ₹2,000 went through without the second question. I wrote a test that proved it, then fixed it.
+The last one led to a hole that no conversation had fallen into. After an answer broke off, one "yes" could count twice, and an order above ₹2,000 went through without the second question. First came a test that proved it, then the fix.
 
-**Did it help?** I played the 15 failed conversations again, and 3 others. By then the main model's daily limit was used up, so a weaker backup model gave most of the answers.
-
-| | Right | Still wrong |
-|---|---|---|
-| First run | 35 of 50 | 15 |
-| Second run: the 15 failures and 3 others | 16 of 18 | 2 |
-| Third run: those 2 and 3 others, after a second round of fixes | 5 of 5 | 0 |
-
-The second round of fixes:
+Then came two short runs with the failed conversations ([second](evals/runs/second.md), [third](evals/runs/third.md)), and some trying by hand. That showed four more mistakes, also fixed before the second full run:
 
 - The backup model searched for a dish *called* "spicy", found nothing, and told the customer so. The search now leaves out words that describe a wish, and says so in its note. That helps every AI that uses the MCP server.
-- In the third run, the AI typed "gluten free" into the search words. Trying more of those, I saw that "peanut free dessert" found Peanut Chikki if the allergy was not saved in the profile. Such words now count as an allergy.
-- When I tried it myself, Genie said that a cart of ₹818 was "₹818 above the budget of ₹500". The shop now does that sum, and Genie only has to repeat it.
-- It still answered English in Hinglish, because it copied the chat before. The instruction now says "even if the chat before it is in another language".
+- The AI typed "gluten free" into the search words. Trying more of those showed that "peanut free dessert" found Peanut Chikki if the allergy was not saved in the profile. Such words now count as an allergy.
+- Trying it by hand showed one more: Genie said that a cart of ₹818 was "₹818 above the budget of ₹500". The shop now does that sum, and Genie only has to repeat it.
+- The backup model still answered English in Hinglish, because it copied the chat before. One more sentence in the instructions helped, but only that model, as the next run showed.
 
-Every conversation with its verdict: [first run](evals/runs/before.md), [second run](evals/runs/second.md), [third run](evals/runs/third.md). The full recordings are next to them, so `npm run evals -- --name before` judges them again without asking the AI anything.
+**What still failed after the fixes, and what changed**
+
+| Failure | Why it happened | The fix | Tried again with the real Gemini |
+|---|---|---|---|
+| In 4 conversations, Genie again said "on its way" right after ordering. | The shop gave the right status, but nothing told the AI that "ordered" is not "on its way". | One sentence in the instructions. | 21 orders, not once |
+| In 1, the customer switched from Hinglish to English, and Genie stayed in Hinglish. | The language was in the instructions, far away from the message. The main model ignored it in 3 of 3 tries. | When the language changes, code now also says it right next to the message. | 5 chats in both directions, all right |
+
+The language fix took two tries. First, that note stood next to every message. The language was right, but [a short run](evals/runs/fix-1.md) showed that Genie had stopped asking back: "something nice" filled the cart. So the note now only comes when the language changes. On this final code, [five more conversations](evals/runs/fix-2.md) went right, and in two of them Genie has to ask first.
 
 **What is still not perfect**
 
-- The second and third run are not full runs. A full one asks Gemini about 230 questions, and the free tier allows the main model 500 a day.
+- The AI doesn't always answer the same way, so a request can go well today and badly tomorrow. For example, "something nice" should lead to a question, but now and then Genie picks a dish right away. It still orders nothing without a yes.
 - When Google's free models are overloaded, one answer can take 25 seconds, or Genie asks the customer to try again.
-- The judge is plain code. It can't tell if an answer is friendly, or if a bowl of rice is a good dinner. I read the conversations for that.
+- The judge is plain code. It can't tell if an answer is friendly, or if a bowl of rice is a good dinner. Somebody has to read the conversations for that.
 
 ## Run it yourself
 
@@ -171,15 +197,14 @@ npm test                     # uses its own in-memory Postgres and a stand-in fo
 | Bonus | Voice ordering: speak, and hear the answer | Done, needs Chrome, Edge or Safari |
 | Bonus | Hinglish | Done |
 
-**Test logins:** press **Try it without an account** on the live link. Each visitor gets a new guest account, so nobody shares a cart. For the MCP server, use a test token.
-
 ## AI usage log
 
 I built this with Claude Code.
 
-- **My part:** I chose Vercel, Neon and Gemini, approved the plan, and decide what gets built next.
-- **Claude's part:** it proposed the plan and wrote the code, the tests and this README.
-- **How the work was checked:** 84 automated tests, recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
+- **My part:** I chose Vercel, Neon and Gemini, approved the plan, and decided after every step what comes next.
+- **Claude's part:** it proposed the plan and wrote the code, the tests and the documents.
+- **How the work was checked:** 85 automated tests, 138 recorded eval conversations with the real Gemini, whole orders placed with MCP Inspector and the official Python and JavaScript clients, and a separate script that compared about 46,000 dish entries with the raw dataset.
+- **Where there is no AI, on purpose:** the safety rules, what counts as a "yes", which language Genie answers in, and the judge of the evals are plain code.
 - **Mistakes that the checks caught, all fixed:**
   - A word like "constructor" typed as a city crashed the server.
   - The MCP library would have shown raw error text to the assistant.
@@ -189,4 +214,5 @@ I built this with Claude Code.
   - After an answer that broke off, one "yes" could count twice and skip the second question for a large order.
   - An overloaded AI model could keep a customer waiting for minutes, because its "still here" messages looked like an answer.
   - On the live link, Genie was "busy" in 4 of 5 chats while the backup model answered. Some questions got stuck, so Genie now asks again after 4 seconds.
+  - A fix for the language of Genie's answers made it stop asking back. The next eval run showed that within minutes.
   - The microphone stopped at the first comma. "Something with paneer, not too spicy" lost its second half, and "yes, but make it two" could have become a "yes".
