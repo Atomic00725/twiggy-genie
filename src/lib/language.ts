@@ -14,5 +14,5 @@ export function languageOf(messages: string[]): string {
   const typed = messages.findLast((text) => HINDI_WORDS.test(text) || !(saysYes(text) || text === SHOW_PREVIEW)) ?? "";
   if (HINDI_WORDS.test(typed)) return "Hinglish, which is Hindi in English letters";
   const letters = typed.replace(/[^\p{L}]/gu, "");
-  return /^[a-z]*$/i.test(letters) ? "English" : "the language of their latest message";
+  return /^[a-z]*$/i.test(letters) ? "English" : "the language of this message";
 }
